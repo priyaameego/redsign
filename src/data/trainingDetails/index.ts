@@ -13,16 +13,46 @@ export const DETAILED_TRAINING_MAP: Record<string, DetailedTrainingModule> = {
 
 export const ALL_TRAINING_MODULES: DetailedTrainingModule[] = Object.values(DETAILED_TRAINING_MAP);
 
-export const getTrainingBySlug = (slug: string): DetailedTrainingModule | undefined => {
-  if (!slug) return undefined;
-  const clean = slug.toLowerCase().trim();
-  if (DETAILED_TRAINING_MAP[clean]) {
-    return DETAILED_TRAINING_MAP[clean];
+export const getTrainingBySlug = (slugOrId: string | number | undefined): DetailedTrainingModule | undefined => {
+  if (slugOrId === undefined || slugOrId === null) return undefined;
+  const raw = String(slugOrId).toLowerCase().trim();
+  if (!raw) return undefined;
+
+  const clean = raw.replace(/-training$/, '');
+  const withSap = clean.startsWith('sap-') ? clean : `sap-${clean}`;
+  const withoutSap = clean.replace(/^sap-/, '');
+
+  // 1. Direct map lookup
+  if (DETAILED_TRAINING_MAP[clean]) return DETAILED_TRAINING_MAP[clean];
+  if (DETAILED_TRAINING_MAP[withSap]) return DETAILED_TRAINING_MAP[withSap];
+  if (DETAILED_TRAINING_MAP[raw]) return DETAILED_TRAINING_MAP[raw];
+
+  // 2. Numeric ID lookup
+  const parsedId = parseInt(raw, 10);
+  if (!isNaN(parsedId)) {
+    const byId = ALL_TRAINING_MODULES.find((m) => m.id === parsedId);
+    if (byId) return byId;
   }
-  // Try finding by slug or code
-  return ALL_TRAINING_MODULES.find(
-    (m) => m.slug.toLowerCase() === clean || m.code.toLowerCase().replace(/[^a-z0-9]/g, '-') === clean || m.code.toLowerCase() === clean
-  );
+
+  // 3. Match against slug, code, or short code
+  return ALL_TRAINING_MODULES.find((m) => {
+    const mSlug = m.slug.toLowerCase();
+    const mCode = m.code.toLowerCase();
+    const mCleanCode = mCode.replace(/[^a-z0-9]/g, '-');
+    const mShortCode = mCode.replace(/^sap-/, '').replace(/[^a-z0-9]/g, '-');
+
+    return (
+      mSlug === clean ||
+      mSlug === withSap ||
+      mSlug === raw ||
+      mCode === clean ||
+      mCode === withSap ||
+      mCleanCode === clean ||
+      mCleanCode === withSap ||
+      mShortCode === clean ||
+      mShortCode === withoutSap
+    );
+  });
 };
 
 export const getTrainingById = (id: number): DetailedTrainingModule | undefined => {

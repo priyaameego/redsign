@@ -1206,9 +1206,210 @@ export const FUNCTIONAL_MODULES: Record<string, DetailedTrainingModule> = {
     ]
   },
 
-  // 7. SAP LE (Logistics Execution)
-  'sap-le': {
+  // 7. SAP CCM (Condition Contract Management)
+  'sap-ccm': {
     id: 7,
+    code: 'SAP-CCM',
+    slug: 'sap-ccm',
+    title: 'SAP CCM Training',
+    fullName: 'SAP Condition Contract Management & Settlement Management in S/4HANA',
+    type: 'functional',
+    category: 'Functional Modules',
+    heroBadge: 'S/4HANA Rebate & Settlement Architecture',
+    heroHeadline: 'Govern High-Volume Rebates & Incentive Settlement with',
+    heroHighlight: 'SAP CCM & S/4HANA Settlement Management',
+    heroTagline: 'Master end-to-end condition contract lifecycles: customer and vendor rebates, business volume determination, delta accruals, settlement document types, and real-time FI reconciliation.',
+    heroImage: '/sap_hero_slide2_architecture.jpg',
+    secondaryImage: '/exact_sap_consulting_hd.jpg',
+    featureImage: '/cand_office_wide.jpg',
+    accentColor: '#087FE5',
+    accentGradient: 'from-[#087FE5] via-[#0664B5] to-[#043E7A]',
+    workflowTitle: 'End-to-End Condition Contract Settlement Lifecycle',
+    workflowSteps: [
+      {
+        stepNum: '01',
+        title: 'Contract Creation & Terms',
+        subtitle: 'Agreement Configuration',
+        desc: 'Define condition contract types (customer/vendor), eligible partners, validity periods, rebate scales, and accrual condition keys.'
+      },
+      {
+        stepNum: '02',
+        title: 'Business Volume Determination',
+        subtitle: 'Transactional Aggregation',
+        desc: 'Aggregate real-time sales billing documents and purchase invoices matching contract criteria into business volume tables without batch locks.'
+      },
+      {
+        stepNum: '03',
+        title: 'Delta Accruals & Valuation',
+        subtitle: 'Financial Provisioning',
+        desc: 'Generate monthly delta accruals posting estimated rebate liabilities automatically to Financial Accounting (FI) balance sheets.'
+      },
+      {
+        stepNum: '04',
+        title: 'Final Settlement Execution',
+        subtitle: 'Credit/Debit Memo Issuance',
+        desc: 'Execute automated settlement runs, calculate net payable/receivable rebates, issue settlement documents, and reconcile with General Ledger.'
+      }
+    ],
+    duration: '8 Weeks (Weekend & Weekday Batches)',
+    format: 'Live Interactive Mentor-Led + 24/7 Dedicated S/4HANA Sandbox',
+    prerequisites: 'Basic understanding of SAP SD or MM commercial processes (pricing procedures, purchase or sales orders).',
+    certificationTrack: 'SAP Certified Application Associate - SAP S/4HANA Sourcing and Procurement / Sales Settlement',
+    certificationCode: 'C_TS462_2023',
+    rating: '4.94 / 5.0',
+    enrolledStudents: '840+ Alumni Trained',
+    metrics: [
+      { val: '100%', label: 'Hands-on SPRO Configuration' },
+      { val: '24/7', label: 'Dedicated S/4HANA Lab Server' },
+      { val: '2', label: 'End-to-End Enterprise Projects' },
+      { val: '98%', label: 'Placement & Industry Readiness' }
+    ],
+    overviewHeading: 'Next-Generation Rebate, Incentive & Settlement Governance',
+    overviewSubheading: 'Condition Contracts • Business Volume Determination • Delta Accruals • Settlement Runs • FI Accounting',
+    overviewLead: 'In modern commerce, supplier rebates, customer kickbacks, and royalty incentives run into billions of dollars. SAP Condition Contract Management (CCM) replaces legacy SD/MM rebate processing with centralized, automated, and audit-compliant settlement architecture.',
+    overviewParagraphs: [
+      'Enterprises across retail, wholesale distribution, and manufacturing rely on complex trade incentives and rebate structures to drive channel sales. In SAP S/4HANA, Condition Contract Management (Settlement Management) consolidates fragmented SD customer rebates and MM vendor rebates into a unified, high-performance engine.',
+      'Our mentor-led course provides complete architectural and configuration mastery of Condition Contract Management (WCOCO). You will learn how to design contract types, establish eligible partner profiles, configure condition tables with custom key fields, and build flexible business volume selection criteria.',
+      'You will master the critical delta accruals mechanism—ensuring monthly rebate provisions post cleanly to Financial Accounting (FI) and Controlling (CO-PA) without locking operational billing documents—and execute automated settlement runs with credit/debit memo integration.'
+    ],
+    keyHighlights: [
+      { title: 'Condition Contract Life Cycle', desc: 'Configure condition contract types, number ranges, partner determination, and lifecycle status profiles.', icon: 'Workflow' },
+      { title: 'Business Volume Modeling', desc: 'Model business volume profiles, field catalogs, and data sources across SD billing and MM invoices.', icon: 'Database' },
+      { title: 'Delta Accruals & Valuation', desc: 'Implement delta accruals, settlement document types, pricing schemas, and automated posting profiles.', icon: 'Cpu' },
+      { title: 'Cross-Module FI/SD/MM Integration', desc: 'Seamlessly bridge commercial rebate agreements with General Ledger accounts, CO-PA, and tax ledgers.', icon: 'ShieldCheck' }
+    ],
+    architecturePillars: [
+      { tag: 'Contract Engineering', title: 'Condition Contract Framework', desc: 'Architect condition contract categories, eligible partner lists, and condition tables with custom key fields.' },
+      { tag: 'Volume Aggregation', title: 'Business Volume Selection', desc: 'Configure business volume tables, criteria profiles, and real-time data selection routines without performance bottlenecks.' },
+      { tag: 'Settlement Engine', title: 'Settlement Document Configuration', desc: 'Configure settlement document categories, pricing schemas, copy controls, and credit/debit memo automation.' },
+      { tag: 'Financial Governance', title: 'Delta Accruals & Accounting Postings', desc: 'Manage accrual condition types, reverse provisions upon final settlement, and post directly to FI GL accounts.' }
+    ],
+    curriculum: [
+      {
+        phaseNum: 'Phase 01',
+        duration: 'Weeks 1 - 2',
+        title: 'Condition Contract Fundamentals & S/4HANA Settlement Architecture',
+        description: 'Understand the transition from legacy SD/MM rebates to S/4HANA Condition Contract Management and architect baseline master data schemas.',
+        topics: [
+          'Evolution from Classic SD/MM Rebates to S/4HANA Condition Contract Settlement',
+          'Architecture of Settlement Management: Centralized Contracts vs Fragmented Agreements',
+          'Condition Contract Types (WCOCO): Vendor Rebates, Customer Rebates, Commission Agreements',
+          'Configuring Number Ranges, Status Profiles, and User Status Sequences',
+          'Partner Determination in Condition Contracts: Grantor, Recipient, and Eligible Partners',
+          'Field Catalogs and Selection Criteria for Flexible Agreement Scoping'
+        ],
+        handsOnLab: 'Lab 01: Create and configure an enterprise condition contract type for an FMCG distributor with custom partner schemas.'
+      },
+      {
+        phaseNum: 'Phase 02',
+        duration: 'Weeks 3 - 4',
+        title: 'Business Volume Determination & Field Catalog Modeling',
+        description: 'Configure real-time data selection routines and business volume determination across SD billing and MM purchasing documents.',
+        topics: [
+          'Business Volume Selection Criteria: Defining Data Sources (VBRK/VBRP, EKKO/EKPO)',
+          'Configuring Business Volume Groups and Field Catalogs',
+          'Amount and Quantity-Based Volume Determination Strategies',
+          'Handling Returns, Credit Memos, and Exclusions from Business Volume',
+          'Real-Time Transactional Aggregation vs Periodic Data Extraction',
+          'Reconciliation Reports: Verifying Captured Business Volumes against Invoices'
+        ],
+        handsOnLab: 'Lab 02: Configure Business Volume Determination for customer sales with automatic exclusion of promotional and returned goods.'
+      },
+      {
+        phaseNum: 'Phase 03',
+        duration: 'Weeks 5 - 6',
+        title: 'Pricing Procedures, Calculation Schema & Delta Accruals',
+        description: 'Engineer pricing calculation schemas, tiered volume scales, and monthly delta accrual postings to Financial Accounting.',
+        topics: [
+          'Condition Contract Pricing Procedure Configuration and Condition Types (RES1, REA1, etc.)',
+          'Configuring Calculation Types (Percentage, Fixed Amount, Quantity Scale)',
+          'Setting Up Tiered Scales and Value Thresholds for Accelerated Rebate Tiers',
+          'Delta Accruals Mechanism: Why Delta Accruals are Essential for Financial Auditing',
+          'Configuring Accrual Condition Types and Account Keys for Monthly P&L Provisioning',
+          'Simulating Condition Contract Accruals with Financial Impact Validation'
+        ],
+        handsOnLab: 'Lab 03: Build a 4-tier progressive rebate pricing procedure with real-time monthly delta accruals posting to FI GL accounts.'
+      },
+      {
+        phaseNum: 'Phase 04',
+        duration: 'Weeks 7 - 8',
+        title: 'Settlement Document Types & Automated Settlement Runs',
+        description: 'Configure settlement document categories, periodic/partial/final settlement workflows, and mass background batch processing.',
+        topics: [
+          'Settlement Document Types (Debit Memos, Credit Memos, Settlement Invoices)',
+          'Configuring Settlement Process Types: Periodic, Partial, and Final Settlement',
+          'Settlement Dates & Calendar Setup in Condition Contracts',
+          'Mass Settlement Processing via WB2R_SC and Batch Scheduling',
+          'Settlement Reversal and Correction Runs: Handling Post-Settlement Audit Adjustments',
+          'Settlement Document Printing and Electronic Notification via Output Management'
+        ],
+        handsOnLab: 'Lab 04: Execute full end-to-end periodic and final settlement runs with automated credit memo issuance to customer accounts.'
+      },
+      {
+        phaseNum: 'Phase 05',
+        duration: 'Weeks 9 - 10',
+        title: 'FI Integration, Statutory Taxes & Enterprise Auditing',
+        description: 'Establish automated revenue account determination, statutory tax calculation, provision reversals, and cutover strategies.',
+        topics: [
+          'Account Determination: Linking Settlement Documents to General Ledger and CO-PA',
+          'Statutory Tax Determination (GST/VAT) on Rebate Settlements',
+          'Automated Offset and Provision Reversals during Final Settlement',
+          'Settlement Management Reporting and Executive Audit Dashboards',
+          'Integration with SAP SD (O2C) and SAP MM (P2P) Commercial Cycles',
+          'Cutover Strategy, Data Migration of Legacy Rebate Agreements, and Hypercare Support'
+        ],
+        handsOnLab: 'Lab 05: Build a multi-entity cross-company rebate settlement model with automated tax compliance and CO-PA profitability segment posting.'
+      }
+    ],
+    realWorldProjects: [
+      {
+        title: 'Multinational Retail & FMCG Annual Rebate Overhaul',
+        industry: 'Consumer Goods & Retail Distribution',
+        challenge: 'A national beverage distributor struggled with millions in uncollected vendor rebates and delayed customer rebate settlements due to error-prone legacy SD rebate tables.',
+        solution: 'Engineered an end-to-end SAP S/4HANA Condition Contract Management architecture with 15 customer rebate contract types, automated business volume determination, and automated delta accrual postings.',
+        deliverables: ['CCM Blueprint Specification', 'SPRO Configuration Workbook', 'Business Volume Mapping Document', 'UAT Test Scripts & Go-Live Plan']
+      },
+      {
+        title: 'Industrial Manufacturing Supplier Incentive & Royalty Settlement',
+        industry: 'Automotive & Heavy Manufacturing',
+        challenge: 'Client needed to reconcile volume-based supplier kickbacks and tier-based royalty incentives across 450 vendors without monthly operational billing delays.',
+        solution: 'Configured vendor condition contracts, automated MM invoice aggregation, delta accruals with FI account keys, and automated credit memo settlement workflows.',
+        deliverables: ['Vendor Settlement Matrix', 'Pricing & Scale Documentation', 'Accrual Account Mapping Sheet', 'Cutover Master Plan']
+      }
+    ],
+    careerOutcomes: [
+      { role: 'SAP CCM / Settlement Functional Consultant', experience: '0 - 3 Years', salary: '₹8.0 - ₹13.5 LPA' },
+      { role: 'Senior Commercial Pricing & Rebate Architect', experience: '3 - 6 Years', salary: '₹15.0 - ₹24.0 LPA' },
+      { role: 'Enterprise SAP Solution Lead (O2C & Settlement)', experience: '7+ Years', salary: '₹26.0 - ₹40.0+ LPA' }
+    ],
+    targetAudience: [
+      'SAP SD, MM, and FICO consultants aiming to master the modern S/4HANA Settlement Management standard',
+      'Pricing managers, commercial rebate analysts, and contract specialists transitioning to SAP consulting',
+      'Supply chain and finance professionals seeking high-demand enterprise skills in incentive governance'
+    ],
+    faqs: [
+      {
+        question: 'What is the main difference between traditional SAP rebates and Condition Contract Management (CCM)?',
+        answer: 'Classic SD/MM rebates used index tables (VBOX) that often caused performance bottlenecks and database locks. CCM in S/4HANA uses direct transactional aggregation (Settlement Management) without table locks, supports delta accruals in real time, and unifies both customer and vendor rebates in a single framework.'
+      },
+      {
+        question: 'Do I need prior experience in SAP SD or MM to learn SAP CCM?',
+        answer: 'Basic knowledge of SAP SD (sales orders, pricing, billing) or SAP MM (purchase orders, vendor invoicing) is helpful. However, our course starts with fundamental concepts of commercial agreements before diving into advanced configuration.'
+      },
+      {
+        question: 'Which certification does this course align with?',
+        answer: 'This training prepares you directly for official SAP certifications covering S/4HANA Sourcing and Procurement as well as Sales Settlement Management.'
+      },
+      {
+        question: 'Will we have access to a live S/4HANA system to practice settlement runs?',
+        answer: 'Yes. You receive 24/7 access to a dedicated SAP S/4HANA sandbox server with full SPRO configuration rights and transaction access (WCOCO, WB2R_SC, etc.).'
+      }
+    ]
+  },
+
+  // 16. SAP LE (Logistics Execution)
+  'sap-le': {
+    id: 16,
     code: 'SAP-LE',
     slug: 'sap-le',
     title: 'SAP LE Training',

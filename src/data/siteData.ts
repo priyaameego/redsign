@@ -1337,7 +1337,7 @@ export const COMPANY_INFO = {
   experienceYears: '10+',
   consultantsCount: '50+',
   clientsCount: '120+',
-  studentsTrained: '3,500+',
+  studentsTrained: '10k+',
   supportAvailability: '24/7 Enterprise SLA',
   primaryEmail: 'info@zisantech.com',
   primaryPhone: '+91 8797818499',

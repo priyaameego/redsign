@@ -147,6 +147,48 @@ export const Navbar: React.FC = () => {
 
   return (
     <header className="w-full sticky top-0 z-50 bg-white shadow-sm font-sans">
+      {/* 0. PREMIUM ANNOUNCEMENT TICKER BAR */}
+      <div className="bg-gradient-to-r from-[#071B49] via-[#063B83] to-[#087FE5] text-white text-[11px] sm:text-xs py-1.5 overflow-hidden border-b border-white/10 relative">
+        <div
+          className="flex whitespace-nowrap items-center gap-10 animate-[marquee_28s_linear_infinite] hover:[animation-play-state:paused] w-max"
+        >
+          {[0, 1].map((dup) => (
+            <div key={dup} className="flex items-center gap-8 sm:gap-12 px-4">
+              <Link
+                to="/training"
+                className="inline-flex items-center gap-2 font-medium hover:text-[#38bdf8] transition-colors cursor-pointer"
+              >
+                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse flex-shrink-0" />
+                <span className="font-bold tracking-wide uppercase text-[#38bdf8]">New Batch Alert:</span>
+                <span>SAP S/4HANA Functional &amp; Technical Live Batches Starting Soon — Limited Seats!</span>
+              </Link>
+              <span className="text-white/30">•</span>
+              <Link
+                to="/contact"
+                className="inline-flex items-center gap-1.5 font-semibold text-white hover:text-[#38bdf8] transition-colors cursor-pointer"
+              >
+                <span>24/7 Dedicated S/4HANA Sandbox Access Included</span>
+                <span className="underline underline-offset-2 text-[#38bdf8]">Book Free Demo →</span>
+              </Link>
+              <span className="text-white/30">•</span>
+              <Link
+                to="/training"
+                className="inline-flex items-center gap-2 font-medium hover:text-[#38bdf8] transition-colors cursor-pointer"
+              >
+                <span>Weekend &amp; Weekday Evening Batches Available (SD, MM, FICO, HCM, EWM, ABAP, CPI)</span>
+              </Link>
+              <span className="text-white/30">•</span>
+            </div>
+          ))}
+        </div>
+        <style>{`
+          @keyframes marquee {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-50%); }
+          }
+        `}</style>
+      </div>
+
       {/* 1. TOP MICRO-BAR: Professional Top Bar with Direct Quick Links */}
       <div className="bg-[#f5f8fc] border-b border-slate-200 text-xs text-slate-600 py-2 hidden md:block">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center">
@@ -160,11 +202,6 @@ export const Navbar: React.FC = () => {
               <span className="xl:hidden">{COMPANY_INFO.primaryEmail.split('@')[0]}@...</span>
             </a>
             <span className="text-slate-300">|</span>
-            <div className="hidden lg:flex items-center gap-1.5 text-slate-600">
-              <MapPin className="w-3.5 h-3.5 text-[#087FE5]" />
-              <span className="truncate max-w-[240px]">{COMPANY_INFO.address}</span>
-            </div>
-            <span className="hidden lg:inline text-slate-300">|</span>
             <a
               href={`tel:${COMPANY_INFO.primaryPhone}`}
               className="flex items-center gap-1.5 text-slate-700 hover:text-[#063B83] transition-colors font-medium whitespace-nowrap"

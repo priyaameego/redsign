@@ -1136,20 +1136,6 @@ export const ServicesPage: React.FC = () => {
                     Every deployment milestone culminates in audited technical blueprints, forensic data reconciliation ledgers, and zero-defect handover certificates validated by institutional governance gates.
                   </p>
                 </div>
-
-                {/* SLA Seal Badge */}
-                <div className="flex items-center gap-3.5 bg-white/10 border border-white/20 backdrop-blur-md px-5 py-3.5 rounded-2xl shadow-xl flex-shrink-0">
-                  <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-[#087FE5] via-[#0284c7] to-[#38BDF8] flex items-center justify-center text-white font-bold shadow-md">
-                    <Award className="w-5 h-5 text-white" />
-                  </div>
-                  <div>
-                    <div className="text-xs font-extrabold text-white uppercase tracking-wider font-outfit flex items-center gap-1.5">
-                      <span>100% Audit-Ready</span>
-                      <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                    </div>
-                    <div className="text-[11px] text-sky-200 font-medium">Guaranteed Boardroom Handover</div>
-                  </div>
-                </div>
               </div>
 
               {/* Deliverables Grid with Staggered Interactive Cards */}

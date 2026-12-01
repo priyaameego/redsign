@@ -833,7 +833,7 @@ export const ConceptEnterprise: React.FC = () => {
                 </div>
 
                 <p className="text-3xl sm:text-4xl lg:text-[42px] font-semibold text-[#087FE5] font-heading tracking-tight leading-tight group-hover:text-[#063B83] transition-colors my-2">
-                  <MetricCounter target={3500} suffix="+" duration={3000} />
+                  <MetricCounter target={10} suffix="k+" duration={3000} />
                 </p>
               </div>
 

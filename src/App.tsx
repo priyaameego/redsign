@@ -81,7 +81,10 @@ const AppLayout: React.FC = () => {
 
           {/* Training: 10 Functional + 5 Technical Modules */}
           <Route path="/training" element={<TrainingPage />} />
+          <Route path="/trainings" element={<TrainingPage />} />
+          <Route path="/training-programmes" element={<TrainingPage />} />
           <Route path="/training/:slug" element={<TrainingDetailPage />} />
+          <Route path="/training/:category/:id" element={<TrainingDetailPage />} />
           <Route path="/trainingprogrammes/:category/:id" element={<TrainingDetailPage />} />
 
           {/* Blogs: Listing & Individual Detail Pages */}

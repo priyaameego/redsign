@@ -112,13 +112,29 @@ export const TrainingDetailPage: React.FC = () => {
   });
   const [formSubmitted, setFormSubmitted] = useState(false);
 
-  // Lookup module: prioritize slug, fallback to id
+  // Lookup module: prioritize slug, fallback to id, category, or code
   let moduleData: DetailedTrainingModule | undefined;
   if (slug) {
-    const normalizedSlug = slug.replace(/-training$/, '');
-    moduleData = getTrainingBySlug(normalizedSlug);
-  } else if (id) {
-    moduleData = getTrainingById(parseInt(id, 10));
+    moduleData = getTrainingBySlug(slug);
+  }
+  if (!moduleData && id) {
+    const parsedId = parseInt(id, 10);
+    if (!isNaN(parsedId)) {
+      if (category) {
+        const catNorm = category.toLowerCase();
+        const isTech = catNorm.includes('tech');
+        const matched = ALL_TRAINING_MODULES.find(
+          (m) => m.id === parsedId && (isTech ? m.type === 'technical' : m.type === 'functional')
+        );
+        if (matched) moduleData = matched;
+      }
+      if (!moduleData) {
+        moduleData = getTrainingById(parsedId);
+      }
+    }
+    if (!moduleData) {
+      moduleData = getTrainingBySlug(id);
+    }
   }
 
   // Scroll to top on module change
@@ -771,54 +787,48 @@ export const TrainingDetailPage: React.FC = () => {
                           transition={{ duration: 0.35, ease: 'easeInOut' }}
                           className="overflow-hidden border-t border-slate-100"
                         >
-                          <div className="p-5 sm:p-7 pt-4 space-y-6 bg-gradient-to-b from-transparent via-[#fcfdff] to-[#f6faff]">
-                            {/* Full Narrative Overview */}
+                          <div className="p-5 sm:p-7 pt-4 space-y-5 bg-gradient-to-b from-transparent via-[#fcfdff] to-[#f6faff]">
+                            {/* Concise Phase Overview */}
                             <p className="text-sm sm:text-base text-slate-600 leading-relaxed font-sans">
                               {phase.description}
                             </p>
 
-                            {/* Core Topics Breakdown Grid */}
+                            {/* Key Focus Highlights (Top 3 High-Level Topics) */}
                             <div className="space-y-3">
                               <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#087FE5] font-sans">
                                 <Layers className="w-4 h-4 text-[#087FE5]" />
-                                <span>Curriculum Modules & Architectural Focus</span>
+                                <span>Key Focus Areas</span>
                               </div>
 
-                              <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
-                                {phase.topics.map((topic, tidx) => (
+                              <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                                {phase.topics.slice(0, 3).map((topic, tidx) => (
                                   <div
                                     key={tidx}
-                                    className="p-4 rounded-2xl bg-white hover:bg-gradient-to-br hover:from-white hover:to-blue-50/40 border border-slate-200/90 hover:border-[#087FE5]/60 shadow-[0_2px_8px_rgba(8,127,229,0.04)] hover:shadow-[0_6px_20px_rgba(8,127,229,0.12)] flex items-start gap-3.5 transition-all duration-300 group/item hover:-translate-y-0.5 relative overflow-hidden"
+                                    className="p-3.5 rounded-2xl bg-white hover:bg-gradient-to-br hover:from-white hover:to-blue-50/40 border border-slate-200/90 hover:border-[#087FE5]/60 shadow-[0_2px_8px_rgba(8,127,229,0.04)] hover:shadow-[0_6px_20px_rgba(8,127,229,0.12)] flex items-start gap-2.5 transition-all duration-300 group/item hover:-translate-y-0.5 relative overflow-hidden"
                                   >
-                                    <div className="w-6 h-6 rounded-lg bg-blue-50 text-[#087FE5] border border-blue-100 flex items-center justify-center flex-shrink-0 mt-0.5 group-hover/item:bg-[#087FE5] group-hover/item:text-white transition-all duration-300">
-                                      <CheckCircle2 className="w-3.5 h-3.5" />
+                                    <div className="w-5 h-5 rounded-lg bg-blue-50 text-[#087FE5] border border-blue-100 flex items-center justify-center flex-shrink-0 mt-0.5 group-hover/item:bg-[#087FE5] group-hover/item:text-white transition-all duration-300">
+                                      <CheckCircle2 className="w-3 h-3" />
                                     </div>
-                                    <span className="text-xs sm:text-sm text-slate-800 leading-relaxed font-semibold font-sans group-hover/item:text-[#063B83] transition-colors">
-                                      {topic}
+                                    <span className="text-xs sm:text-[13px] text-slate-800 leading-snug font-semibold font-sans group-hover/item:text-[#063B83] transition-colors">
+                                      {topic.replace(/\s*\([^)]*\)/g, '')}
                                     </span>
                                   </div>
                                 ))}
                               </div>
                             </div>
 
-                            {/* Dedicated Hands-On Lab Challenge Banner */}
-                            <div className="p-5 sm:p-6 rounded-2xl bg-gradient-to-r from-[#071B49] via-[#063B83] to-[#087FE5] text-white border border-[#08B9E8]/35 shadow-lg relative overflow-hidden space-y-2">
-                              {/* Background Luxury Ambient Glow */}
-                              <div className="absolute top-0 right-0 w-56 h-56 bg-white/10 rounded-full blur-3xl pointer-events-none" />
-
-                              <div className="flex flex-wrap items-center justify-between gap-2 relative z-10">
-                                <div className="inline-flex items-center gap-2 text-xs font-bold text-[#38bdf8] uppercase tracking-wider font-sans">
-                                  <Terminal className="w-4 h-4 text-[#38bdf8]" />
-                                  <span>Dedicated S/4HANA Sandbox Hands-On Lab</span>
-                                </div>
-                                <span className="text-[10px] font-bold font-mono px-2.5 py-0.5 rounded-full bg-white/15 text-white border border-white/20">
-                                  24/7 SERVER LAB #{stepNumber}
-                                </span>
+                            {/* Compact Hands-On Lab & Full Syllabus CTA */}
+                            <div className="px-4 py-3.5 rounded-2xl bg-gradient-to-r from-[#071B49] via-[#063B83] to-[#087FE5] text-white border border-[#08B9E8]/35 shadow-md flex flex-wrap items-center justify-between gap-3">
+                              <div className="flex items-center gap-2.5 text-xs font-semibold text-slate-100 font-sans">
+                                <Terminal className="w-4 h-4 text-[#38bdf8] flex-shrink-0" />
+                                <span>Includes Dedicated 24/7 S/4HANA Sandbox Lab #{stepNumber}</span>
                               </div>
-
-                              <p className="text-xs sm:text-sm text-slate-100 leading-relaxed font-normal font-sans relative z-10 pt-1">
-                                {phase.handsOnLab}
-                              </p>
+                              <button
+                                onClick={() => setIsModalOpen(true)}
+                                className="text-[11px] font-bold font-sans px-3 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-white border border-white/25 transition-colors cursor-pointer"
+                              >
+                                Request Full Syllabus →
+                              </button>
                             </div>
                           </div>
                         </motion.div>
