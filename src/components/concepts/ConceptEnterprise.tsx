@@ -1142,13 +1142,13 @@ export const ConceptEnterprise: React.FC = () => {
               </div>
 
               <div className="pt-4 border-t border-slate-100 flex items-center justify-between relative z-10">
-                <a
-                  href="/contact?service=corporate-sap-training"
+                <Link
+                  to={`/training/${mod.id}`}
                   className="text-xs font-bold text-[#087FE5] group-hover:text-[#063B83] flex items-center gap-1 group-hover:gap-1.5 transition-all cursor-pointer"
                 >
-                  <span>Request Syllabus</span>
+                  <span>Explore Syllabus</span>
                   <ArrowRight className="w-3.5 h-3.5" />
-                </a>
+                </Link>
 
                 <span className="text-[11px] font-semibold text-slate-500 font-mono bg-slate-50 px-2 py-0.5 rounded border border-slate-100">
                   {mod.duration}
