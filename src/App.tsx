@@ -29,13 +29,27 @@ import { AdminLoginPage } from './pages/admin/AdminLoginPage';
 import { AdminDashboard } from './pages/admin/AdminDashboard';
 import { ProtectedRoute } from './admin/ProtectedRoute';
 
-// Scroll to top on route navigation
+// Scroll to top & show brief spinning loader on route navigation
 const ScrollToTop = () => {
   const { pathname } = useLocation();
+  const [loading, setLoading] = React.useState(false);
+
   useEffect(() => {
     window.scrollTo(0, 0);
+    setLoading(true);
+    const timer = setTimeout(() => setLoading(false), 480);
+    return () => clearTimeout(timer);
   }, [pathname]);
-  return null;
+
+  if (!loading) return null;
+  return (
+    <div className="fixed inset-0 z-[9999] bg-white/85 backdrop-blur-sm flex items-center justify-center pointer-events-none">
+      <div className="relative w-14 h-14 flex items-center justify-center">
+        <div className="w-14 h-14 rounded-full border-4 border-blue-100 border-t-[#087FE5] border-r-[#38BDF8] animate-spin shadow-lg" />
+        <div className="absolute w-3 h-3 rounded-full bg-[#087FE5] animate-pulse" />
+      </div>
+    </div>
+  );
 };
 
 const AppLayout: React.FC = () => {

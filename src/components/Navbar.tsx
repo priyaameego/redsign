@@ -29,6 +29,8 @@ export const Navbar: React.FC = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
   const [mobileTrainingOpen, setMobileTrainingOpen] = useState(false);
+  const [mobileIndustriesOpen, setMobileIndustriesOpen] = useState(false);
+  const [mobileCompanyOpen, setMobileCompanyOpen] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
   const dropdownTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const location = useLocation();
@@ -840,42 +842,84 @@ export const Navbar: React.FC = () => {
                 </div>
               )}
             </div>
-            <button
-              onClick={() => {
-                setMobileMenuOpen(false);
-                navigate('/industries');
-              }}
-              className="w-full text-left block px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-[#f5f8fc] rounded"
-            >
-              Industries We Serve
-            </button>
-            <button
-              onClick={() => {
-                setMobileMenuOpen(false);
-                navigate('/about');
-              }}
-              className="w-full text-left block px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-[#f5f8fc] rounded"
-            >
-              About ZisanTech
-            </button>
-            <button
-              onClick={() => {
-                setMobileMenuOpen(false);
-                navigate('/blog');
-              }}
-              className="w-full text-left block px-3 py-2 text-sm font-semibold text-[#087FE5] hover:bg-[#f5f8fc] rounded font-bold"
-            >
-              Blogs & Insights
-            </button>
-            <button
-              onClick={() => {
-                setMobileMenuOpen(false);
-                navigate('/why-choose-us');
-              }}
-              className="w-full text-left block px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-[#f5f8fc] rounded"
-            >
-              Why Choose Us
-            </button>
+            {/* Mobile Industries Dropdown */}
+            <div className="space-y-1">
+              <button
+                onClick={() => setMobileIndustriesOpen(!mobileIndustriesOpen)}
+                className="w-full text-left flex items-center justify-between px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-[#f5f8fc] rounded"
+              >
+                <span>Industries</span>
+                <ChevronDown className={`w-4 h-4 transition-transform ${mobileIndustriesOpen ? 'rotate-180 text-[#087FE5]' : ''}`} />
+              </button>
+
+              {mobileIndustriesOpen && (
+                <div className="bg-[#f5f8fc] rounded-xl p-3 space-y-2 border border-slate-200/80 mx-1">
+                  <div className="grid grid-cols-1 gap-1.5">
+                    {INDUSTRIES.map((ind) => (
+                      <button
+                        key={ind.id}
+                        onClick={() => {
+                          setMobileMenuOpen(false);
+                          setMobileIndustriesOpen(false);
+                          navigate(`/industries/${ind.id}`);
+                        }}
+                        className="text-left p-2 rounded-lg bg-white border border-slate-200/80 hover:border-[#087FE5] hover:bg-[#edf5fd] transition-colors flex items-center gap-2.5 shadow-xs"
+                      >
+                        <span className="text-[#087FE5]">{industryIcons[ind.id]}</span>
+                        <span className="text-xs font-bold text-slate-900">{ind.name}</span>
+                      </button>
+                    ))}
+                  </div>
+                  <div className="pt-2 border-t border-slate-200/70">
+                    <Link
+                      to="/industries"
+                      onClick={() => {
+                        setMobileMenuOpen(false);
+                        setMobileIndustriesOpen(false);
+                      }}
+                      className="text-xs font-bold text-[#087FE5] hover:text-[#063B83] flex items-center gap-1"
+                    >
+                      <span>Explore All Industries</span>
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </Link>
+                  </div>
+                </div>
+              )}
+            </div>
+
+            {/* Mobile Company Dropdown */}
+            <div className="space-y-1">
+              <button
+                onClick={() => setMobileCompanyOpen(!mobileCompanyOpen)}
+                className="w-full text-left flex items-center justify-between px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-[#f5f8fc] rounded"
+              >
+                <span>Company</span>
+                <ChevronDown className={`w-4 h-4 transition-transform ${mobileCompanyOpen ? 'rotate-180 text-[#087FE5]' : ''}`} />
+              </button>
+
+              {mobileCompanyOpen && (
+                <div className="bg-[#f5f8fc] rounded-xl p-3 space-y-1.5 border border-slate-200/80 mx-1">
+                  {[
+                    { label: 'About ZisanTech', path: '/about' },
+                    { label: 'Why Choose Us', path: '/why-choose-us' },
+                    { label: 'Blogs & Insights', path: '/blog' },
+                    { label: 'Careers', path: '/career' }
+                  ].map((item) => (
+                    <button
+                      key={item.path}
+                      onClick={() => {
+                        setMobileMenuOpen(false);
+                        setMobileCompanyOpen(false);
+                        navigate(item.path);
+                      }}
+                      className="w-full text-left p-2 rounded-lg bg-white border border-slate-200/80 hover:border-[#087FE5] hover:bg-[#edf5fd] transition-colors text-xs font-bold text-slate-900 block shadow-xs"
+                    >
+                      {item.label}
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
             <button
               onClick={() => {
                 navigate('/contact');

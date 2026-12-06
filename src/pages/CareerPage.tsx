@@ -122,9 +122,12 @@ export const CareerPage: React.FC = () => {
             <h2 className="text-2xl font-bold text-navy-950 font-display">Active Openings</h2>
             <p className="text-xs text-slate-500 mt-0.5">Explore positions across our consulting, cloud, and training practices.</p>
           </div>
-          <span className="text-xs font-bold text-blue-700 bg-blue-50 px-3 py-1 rounded-full">
+          <a
+            href="mailto:info@zisantech.com?subject=Career%20Inquiry%20-%20Open%20Positions"
+            className="text-xs font-bold text-blue-700 bg-blue-50 hover:bg-blue-100 px-3 py-1 rounded-full transition-colors cursor-pointer"
+          >
             {openings.length} Positions Available
-          </span>
+          </a>
         </div>
 
         <div className="space-y-4">
@@ -155,13 +158,13 @@ export const CareerPage: React.FC = () => {
               </div>
 
               <div className="flex-shrink-0">
-                <Link
-                  to="/contact"
+                <a
+                  href={`mailto:info@zisantech.com?subject=${encodeURIComponent(`Application for ${job.title}`)}`}
                   className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-blue-700 hover:bg-blue-600 text-white font-semibold text-xs transition-colors"
                 >
                   <span>Apply Now</span>
                   <ArrowRight className="w-3.5 h-3.5" />
-                </Link>
+                </a>
               </div>
             </div>
           ))}

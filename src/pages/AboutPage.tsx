@@ -131,7 +131,7 @@ export const AboutPage: React.FC = () => {
     {
       question: 'Does ZisanTech offer practical workforce SAP training for corporate teams?',
       answer:
-        'Yes. We maintain a dedicated talent incubation practice that has upskilled over 3,000+ professionals. We deliver hands-on, sandbox-driven training across 10 functional SAP modules and 5 technical specializations to ensure internal client teams achieve complete operational self-sufficiency.'
+        'Yes. We maintain a dedicated talent incubation practice that has upskilled over 10k+ professionals. We deliver hands-on, sandbox-driven training across 10 functional SAP modules and 5 technical specializations to ensure internal client teams achieve complete operational self-sufficiency.'
     }
   ];
 
@@ -163,7 +163,30 @@ export const AboutPage: React.FC = () => {
       {/* =========================================================================
           2. LUXURY HERO BANNER WITH BALANCED DUAL-COLUMN SHOWCASE
       ========================================================================= */}
-      <section className="relative w-full overflow-hidden bg-[#071B49] py-16 sm:py-20 lg:py-24 text-white border-b border-blue-900/40">
+      <section className="relative w-full overflow-hidden bg-[#020b1e] py-10 sm:py-16 lg:py-20 text-white border-b border-blue-900/40">
+        {/* Background Visual with Cinematic Ken Burns Slow Pan/Zoom */}
+        <div className="absolute inset-0 overflow-hidden pointer-events-none">
+          <motion.img
+            src="/hero_sap_boardroom_luxury.jpg"
+            alt="About ZisanTech Solutions"
+            animate={{
+              scale: [1.04, 1.12],
+              x: [0, -10],
+              y: [0, -5]
+            }}
+            transition={{
+              duration: 16,
+              repeat: Infinity,
+              repeatType: 'reverse',
+              ease: [0.25, 0.1, 0.25, 1]
+            }}
+            className="w-full h-full object-cover object-center filter brightness-[0.70] contrast-[1.15]"
+            onError={(e) => {
+              (e.currentTarget as HTMLImageElement).src = '/hero_sap_enterprise_luxury.jpg';
+            }}
+          />
+        </div>
+        <div className="absolute inset-0 bg-gradient-to-r from-[#020b1e]/98 via-[#031535]/85 to-[#020b1e]/60 pointer-events-none" />
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             {/* Left Column */}
@@ -317,7 +340,7 @@ export const AboutPage: React.FC = () => {
             { value: '10+ Years', label: 'Consulting Excellence', sub: 'Dedicated Enterprise SAP Practice' },
             { value: '20+ Clients', label: 'Enterprise Deployments', sub: 'Manufacturing, Energy, Pharma & Retail' },
             { value: '90%', label: 'Repeat Engagements', sub: 'Long-term client partnerships' },
-            { value: '3,000+', label: 'Upskilled Learners', sub: 'Industry-ready talent incubation' }
+            { value: '10k+', label: 'Upskilled Learners', sub: 'Industry-ready talent incubation' }
           ].map((st, idx) => (
             <motion.div
               key={idx}
@@ -447,111 +470,197 @@ export const AboutPage: React.FC = () => {
       </section>
 
       {/* =========================================================================
-          5. VISION & MISSION (Interactive Cards with Kinetic Hover)
+          5. VISION & MISSION (Executive Editorial Split Layout)
       ========================================================================= */}
-      <section className="py-16 sm:py-24 bg-[#f8fafc] border-y border-slate-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="py-24 sm:py-32 bg-gradient-to-b from-[#f8fafc] via-white to-[#f2f7fd] border-y border-slate-200/80 relative overflow-hidden">
+        {/* Subtle Ambient Precision Lighting */}
+        <div className="absolute top-0 right-1/4 w-[500px] h-[500px] bg-[radial-gradient(circle_at_50%_0%,rgba(8,127,229,0.07),transparent_70%)] pointer-events-none" />
+        <div className="absolute bottom-0 left-1/4 w-[500px] h-[500px] bg-[radial-gradient(circle_at_50%_100%,rgba(8,185,232,0.06),transparent_70%)] pointer-events-none" />
+
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-24 sm:space-y-32 relative z-10">
+          {/* Editorial Section Header */}
           <motion.div
-            initial={{ opacity: 0, y: 30, filter: 'blur(6px)' }}
-            whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-            viewport={{ once: false, amount: 0.25 }}
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
             transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-            className="text-center max-w-2xl mx-auto mb-14 space-y-3"
+            className="text-center max-w-3xl mx-auto space-y-4"
           >
-            <span className="text-xs font-bold uppercase tracking-widest text-[#087FE5] font-mono">
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-[#087FE5]/25 shadow-xs text-[11px] font-bold uppercase tracking-widest text-[#063B83] font-sans">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#087FE5]" />
               PURPOSE &amp; ASPIRATION
             </span>
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-semibold text-[#071B49] font-outfit">
-              Our Vision &amp; Mission
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#071B49] font-sans tracking-tight leading-tight">
+              Our Vision &amp; <span className="text-[#087FE5]">Mission</span>
             </h2>
-            <p className="text-xs sm:text-sm text-slate-600">
+            <p className="text-sm sm:text-base text-slate-600 leading-relaxed font-sans max-w-2xl mx-auto">
               Driving innovation, empowering businesses, and shaping resilient enterprises through intelligent SAP systems and practical technical enablement.
             </p>
           </motion.div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {/* Mission Card */}
+          {/* 1. VISION SECTION: Image Left, Content Right */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+            {/* Vision Image (Left) */}
             <motion.div
-              initial={{ opacity: 0, x: -20 }}
+              initial={{ opacity: 0, x: -24 }}
               whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: false, amount: 0.2 }}
-              transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-              whileHover={{ y: -8, boxShadow: '0 25px 40px -15px rgba(6, 59, 131, 0.15)' }}
-              className="p-8 sm:p-10 rounded-3xl bg-white border border-slate-200/90 shadow-sm space-y-6 flex flex-col justify-between group"
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+              className="lg:col-span-6 relative"
             >
-              <div className="space-y-4">
-                <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#063B83] to-[#087FE5] text-white flex items-center justify-center shadow-md">
-                  <Target className="w-7 h-7" />
+              {/* Offset Luxury Frame Accent */}
+              <div className="absolute -inset-3 rounded-[28px] bg-gradient-to-br from-[#087FE5]/15 via-[#38BDF8]/10 to-transparent blur-xl pointer-events-none" />
+              <div className="relative rounded-3xl overflow-hidden border border-white/80 ring-1 ring-slate-200/80 shadow-[0_25px_60px_-15px_rgba(7,27,73,0.22)] bg-slate-900 group">
+                <div className="aspect-[16/11] w-full overflow-hidden">
+                  <img
+                    src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1400&q=85"
+                    alt="Global Enterprise Technology Leadership"
+                    className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
+                    onError={(e) => {
+                      (e.currentTarget as HTMLImageElement).src = '/hero_sap_boardroom_luxury.jpg';
+                    }}
+                  />
                 </div>
-                <div className="space-y-1">
-                  <span className="text-xs font-bold uppercase tracking-wider text-[#087FE5] font-mono">
-                    OUR PURPOSE
-                  </span>
-                  <h3 className="text-2xl font-bold text-[#071B49] font-outfit">
-                    🚀 Mission Statement
-                  </h3>
-                </div>
-                <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-                  We empower organizations with dependable, pragmatic SAP consulting, practical workforce training, and scalable IT solutions that eliminate operational friction.
-                </p>
-
-                <div className="space-y-2.5 pt-2">
-                  {[
-                    'Drive real-world business problem solving across the value chain',
-                    'Build industry-ready professionals via practical hands-on sandbox labs',
-                    'Deliver scalable, clean-core systems designed for zero-friction upgrades',
-                    'Foster enduring, trust-anchored client partnerships based on outcomes'
-                  ].map((pt, i) => (
-                    <div key={i} className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-700">
-                      <div className="w-4 h-4 rounded-full bg-blue-100 text-[#087FE5] flex items-center justify-center flex-shrink-0 mt-0.5 font-bold text-[10px]">
-                        ✓
-                      </div>
-                      <span>{pt}</span>
-                    </div>
-                  ))}
+                <div className="absolute inset-0 bg-gradient-to-t from-[#04102b]/85 via-[#04102b]/15 to-transparent pointer-events-none" />
+                <div className="absolute bottom-5 left-5 right-5 flex items-center justify-between gap-3">
+                  <div className="bg-[#05143A]/85 backdrop-blur-md px-4 py-2.5 rounded-xl border border-white/15 shadow-lg">
+                    <span className="text-[10px] font-bold uppercase tracking-widest text-[#38BDF8] font-sans block">
+                      01 • GLOBAL HORIZON
+                    </span>
+                    <span className="text-xs sm:text-sm font-semibold text-white font-sans">
+                      Enterprise Transformation &amp; Growth
+                    </span>
+                  </div>
                 </div>
               </div>
             </motion.div>
 
-            {/* Vision Card */}
+            {/* Vision Content (Right) */}
             <motion.div
-              initial={{ opacity: 0, x: 20 }}
+              initial={{ opacity: 0, x: 24 }}
               whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: false, amount: 0.2 }}
-              transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-              whileHover={{ y: -8, boxShadow: '0 25px 40px -15px rgba(8, 127, 229, 0.15)' }}
-              className="p-8 sm:p-10 rounded-3xl bg-white border border-slate-200/90 shadow-sm space-y-6 flex flex-col justify-between group"
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+              className="lg:col-span-6 space-y-6 relative"
             >
-              <div className="space-y-4">
-                <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#087FE5] to-[#38BDF8] text-white flex items-center justify-center shadow-md">
-                  <Compass className="w-7 h-7" />
+              <div className="flex items-center gap-4">
+                <div className="w-13 h-13 rounded-2xl bg-gradient-to-br from-[#087FE5] to-[#063B83] text-white flex items-center justify-center shadow-lg shadow-[#087FE5]/25 flex-shrink-0">
+                  <Compass className="w-6 h-6" />
                 </div>
-                <div className="space-y-1">
-                  <span className="text-xs font-bold uppercase tracking-wider text-[#087FE5] font-mono">
+                <div>
+                  <span className="text-xs font-bold uppercase tracking-widest text-[#087FE5] font-sans block">
                     OUR HORIZON
                   </span>
-                  <h3 className="text-2xl font-bold text-[#071B49] font-outfit">
-                    🌍 Vision Statement
+                  <h3 className="text-2xl sm:text-3xl font-extrabold text-[#071B49] font-sans tracking-tight">
+                    Vision Statement
                   </h3>
                 </div>
-                <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-                  To become the most trusted global technology advisor and specialized enterprise ERP practice, renowned for combining architectural rigor with localized operational agility.
-                </p>
+              </div>
 
-                <div className="space-y-2.5 pt-2">
-                  {[
-                    'Empowering sustainable corporate growth through continuous digital innovation',
-                    'Bridging global architectural standards with localized compliance prerequisites',
-                    'Creating agile, cloud-ready enterprises prepared for market disruption',
-                    'Establishing a premier center of excellence for enterprise technology talent'
-                  ].map((pt, i) => (
-                    <div key={i} className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-700">
-                      <div className="w-4 h-4 rounded-full bg-teal-100 text-teal-600 flex items-center justify-center flex-shrink-0 mt-0.5 font-bold text-[10px]">
-                        ✓
-                      </div>
-                      <span>{pt}</span>
+              <blockquote className="pl-5 border-l-4 border-[#087FE5] text-base sm:text-lg text-slate-700 leading-relaxed font-sans font-medium bg-blue-50/40 py-3 pr-4 rounded-r-2xl">
+                To become the most trusted global technology advisor and specialized enterprise ERP practice, renowned for combining architectural rigor with localized operational agility.
+              </blockquote>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-1">
+                {[
+                  'Empowering sustainable corporate growth through continuous digital innovation',
+                  'Bridging global architectural standards with localized compliance prerequisites',
+                  'Creating agile, cloud-ready enterprises prepared for market disruption',
+                  'Establishing a premier center of excellence for enterprise technology talent'
+                ].map((pt, i) => (
+                  <div
+                    key={i}
+                    className="flex items-start gap-3 p-4 rounded-2xl bg-white border border-slate-200/90 hover:border-[#087FE5]/50 shadow-xs hover:shadow-md transition-all duration-300 text-xs sm:text-[13px] text-slate-700 font-sans group"
+                  >
+                    <div className="w-6 h-6 rounded-lg bg-blue-50 border border-blue-100 text-[#087FE5] group-hover:bg-[#087FE5] group-hover:text-white flex items-center justify-center flex-shrink-0 mt-0.5 font-bold text-[11px] transition-colors">
+                      ✓
                     </div>
-                  ))}
+                    <span className="leading-relaxed font-medium">{pt}</span>
+                  </div>
+                ))}
+              </div>
+            </motion.div>
+          </div>
+
+          {/* 2. MISSION SECTION: Content Left, Image Right */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+            {/* Mission Content (Left on Desktop, Second on Mobile) */}
+            <motion.div
+              initial={{ opacity: 0, x: -24 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+              className="lg:col-span-6 order-2 lg:order-1 space-y-6 relative"
+            >
+              <div className="flex items-center gap-4">
+                <div className="w-13 h-13 rounded-2xl bg-gradient-to-br from-[#063B83] to-[#087FE5] text-white flex items-center justify-center shadow-lg shadow-[#063B83]/25 flex-shrink-0">
+                  <Target className="w-6 h-6" />
+                </div>
+                <div>
+                  <span className="text-xs font-bold uppercase tracking-widest text-[#087FE5] font-sans block">
+                    OUR PURPOSE
+                  </span>
+                  <h3 className="text-2xl sm:text-3xl font-extrabold text-[#071B49] font-sans tracking-tight">
+                    Mission Statement
+                  </h3>
+                </div>
+              </div>
+
+              <blockquote className="pl-5 border-l-4 border-[#063B83] text-base sm:text-lg text-slate-700 leading-relaxed font-sans font-medium bg-slate-50/90 py-3 pr-4 rounded-r-2xl">
+                We empower organizations with dependable, pragmatic SAP consulting, practical workforce training, and scalable IT solutions that eliminate operational friction.
+              </blockquote>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-1">
+                {[
+                  'Drive real-world business problem solving across the value chain',
+                  'Build industry-ready professionals via practical hands-on sandbox labs',
+                  'Deliver scalable, clean-core systems designed for zero-friction upgrades',
+                  'Foster enduring, trust-anchored client partnerships based on outcomes'
+                ].map((pt, i) => (
+                  <div
+                    key={i}
+                    className="flex items-start gap-3 p-4 rounded-2xl bg-white border border-slate-200/90 hover:border-[#087FE5]/50 shadow-xs hover:shadow-md transition-all duration-300 text-xs sm:text-[13px] text-slate-700 font-sans group"
+                  >
+                    <div className="w-6 h-6 rounded-lg bg-blue-50 border border-blue-100 text-[#087FE5] group-hover:bg-[#087FE5] group-hover:text-white flex items-center justify-center flex-shrink-0 mt-0.5 font-bold text-[11px] transition-colors">
+                      ✓
+                    </div>
+                    <span className="leading-relaxed font-medium">{pt}</span>
+                  </div>
+                ))}
+              </div>
+            </motion.div>
+
+            {/* Mission Image (Right on Desktop, First on Mobile) */}
+            <motion.div
+              initial={{ opacity: 0, x: 24 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+              className="lg:col-span-6 order-1 lg:order-2 relative"
+            >
+              {/* Offset Luxury Frame Accent */}
+              <div className="absolute -inset-3 rounded-[28px] bg-gradient-to-bl from-[#063B83]/15 via-[#087FE5]/10 to-transparent blur-xl pointer-events-none" />
+              <div className="relative rounded-3xl overflow-hidden border border-white/80 ring-1 ring-slate-200/80 shadow-[0_25px_60px_-15px_rgba(7,27,73,0.22)] bg-slate-900 group">
+                <div className="aspect-[16/11] w-full overflow-hidden">
+                  <img
+                    src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1400&q=85"
+                    alt="SAP Consulting and Enterprise Collaboration"
+                    className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
+                    onError={(e) => {
+                      (e.currentTarget as HTMLImageElement).src = '/exact_sap_consulting_hd.jpg';
+                    }}
+                  />
+                </div>
+                <div className="absolute inset-0 bg-gradient-to-t from-[#04102b]/85 via-[#04102b]/15 to-transparent pointer-events-none" />
+                <div className="absolute bottom-5 left-5 right-5 flex items-center justify-between gap-3">
+                  <div className="bg-[#05143A]/85 backdrop-blur-md px-4 py-2.5 rounded-xl border border-white/15 shadow-lg">
+                    <span className="text-[10px] font-bold uppercase tracking-widest text-[#38BDF8] font-sans block">
+                      02 • PRAGMATIC EXECUTION
+                    </span>
+                    <span className="text-xs sm:text-sm font-semibold text-white font-sans">
+                      SAP Consulting &amp; Workforce Enablement
+                    </span>
+                  </div>
                 </div>
               </div>
             </motion.div>
@@ -562,13 +671,13 @@ export const AboutPage: React.FC = () => {
       {/* =========================================================================
           6. FOUR CORE VALUES (Interactive Cards with Staggered Scroll-In)
       ========================================================================= */}
-      <section className="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="py-12 sm:py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
-          initial={{ opacity: 0, y: 30, filter: 'blur(6px)' }}
-          whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-          viewport={{ once: false, amount: 0.25 }}
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.25 }}
           transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-          className="text-center max-w-2xl mx-auto mb-14 space-y-3"
+          className="text-center max-w-2xl mx-auto mb-10 space-y-2.5"
         >
           <span className="text-xs font-bold uppercase tracking-widest text-[#087FE5] font-mono">
             GUIDING PILLARS
@@ -606,22 +715,23 @@ export const AboutPage: React.FC = () => {
           ].map((val, idx) => (
             <motion.div
               key={idx}
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: false, amount: 0.2 }}
+              viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.5, delay: idx * 0.08, ease: [0.16, 1, 0.3, 1] }}
-              whileHover={{
-                y: -8,
-                borderColor: '#087FE5',
-                boxShadow: '0 20px 30px -10px rgba(8, 127, 229, 0.18)'
-              }}
-              className="p-6 sm:p-7 rounded-2xl bg-white border border-slate-200/90 shadow-sm transition-all duration-300 space-y-3 flex flex-col justify-between group cursor-default"
+              className="relative p-6 sm:p-7 rounded-3xl bg-gradient-to-br from-white via-white to-[#f4f8fe] border border-slate-200/90 hover:border-[#087FE5]/60 shadow-[0_8px_24px_-8px_rgba(7,27,73,0.08)] hover:shadow-[0_20px_40px_-12px_rgba(8,127,229,0.2)] transition-all duration-300 space-y-4 flex flex-col justify-between group cursor-default overflow-hidden"
             >
-              <div className="space-y-3">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-[#087FE5] font-mono bg-blue-50 px-2.5 py-1 rounded-md">
-                  {val.badge}
-                </span>
-                <h3 className="text-lg font-bold text-[#071B49] group-hover:text-[#087FE5] transition-colors font-outfit">
+              <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#063B83] via-[#087FE5] to-[#38BDF8] opacity-80 group-hover:opacity-100 transition-opacity" />
+              <div className="space-y-3.5 pt-1">
+                <div className="flex items-center justify-between">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-[#063B83] font-sans bg-blue-50/90 border border-blue-200/70 px-3 py-1 rounded-full">
+                    {val.badge}
+                  </span>
+                  <span className="text-xs font-extrabold font-mono text-slate-300 group-hover:text-[#087FE5] transition-colors">
+                    0{idx + 1}
+                  </span>
+                </div>
+                <h3 className="text-lg font-extrabold text-[#071B49] group-hover:text-[#087FE5] transition-colors font-sans">
                   {val.title}
                 </h3>
                 <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
@@ -681,14 +791,18 @@ export const AboutPage: React.FC = () => {
                     <img
                       src={ind.image}
                       alt={ind.name}
-                      className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-110 filter brightness-[0.88] contrast-[1.08]"
+                      className={`w-full h-full object-cover transition-transform duration-700 ease-out ${
+                        ind.image === '/manufacturing.jpg' || ind.image === '/retail.jpg'
+                          ? 'object-top scale-[1.85] origin-top group-hover:scale-[1.92]'
+                          : 'object-center group-hover:scale-105'
+                      }`}
                       onError={(e) => {
                         const target = e.target as HTMLImageElement;
                         target.src = '/hero_sap_enterprise_luxury.jpg';
                       }}
                     />
-                    {/* Gradient Overlay */}
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#05143A] via-[#05143A]/40 to-transparent pointer-events-none" />
+                    {/* Subtle Gradient Overlay */}
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent pointer-events-none" />
 
                     {/* 3D Diagonal Sheen Sweep */}
                     <div className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-1000 ease-in-out bg-gradient-to-r from-transparent via-white/20 to-transparent pointer-events-none" />
@@ -749,13 +863,13 @@ export const AboutPage: React.FC = () => {
       {/* =========================================================================
           8. 4-STAGE METHODOLOGY & DELIVERY RIGOR
       ========================================================================= */}
-      <section className="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="py-12 sm:py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
-          initial={{ opacity: 0, y: 30, filter: 'blur(6px)' }}
-          whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-          viewport={{ once: false, amount: 0.25 }}
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.25 }}
           transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-          className="text-center max-w-2xl mx-auto mb-14 space-y-3"
+          className="text-center max-w-2xl mx-auto mb-10 space-y-2.5"
         >
           <span className="text-xs font-bold uppercase tracking-widest text-[#087FE5] font-mono">
             DISCIPLINED EXECUTION
@@ -904,50 +1018,56 @@ export const AboutPage: React.FC = () => {
       {/* =========================================================================
           10. VERIFIED BUSINESS LOCATION & CONTACT COORDINATES
       ========================================================================= */}
-      <section className="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="py-12 sm:py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: false, amount: 0.25 }}
+          viewport={{ once: true, amount: 0.25 }}
           transition={{ duration: 0.6 }}
-          className="p-8 sm:p-12 rounded-3xl bg-white border border-slate-200/90 shadow-lg flex flex-col lg:flex-row items-center justify-between gap-8"
+          className="relative p-8 sm:p-12 rounded-3xl bg-gradient-to-br from-white via-[#f8fbff] to-[#eef5ff] border border-[#087FE5]/30 shadow-[0_20px_50px_-12px_rgba(8,127,229,0.18)] flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8 overflow-hidden"
         >
-          <div className="space-y-4 max-w-2xl">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#087FE5] bg-blue-50 px-3 py-1 rounded-md font-mono">
-              VERIFIED BUSINESS HEADQUARTERS
+          <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-[#063B83] via-[#087FE5] to-[#38BDF8]" />
+          <div className="absolute -top-24 -right-24 w-72 h-72 bg-[radial-gradient(circle,rgba(8,127,229,0.12),transparent_70%)] pointer-events-none" />
+
+          <div className="space-y-4 max-w-2xl relative z-10">
+            <span className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-widest text-[#063B83] bg-white border border-[#087FE5]/25 px-3.5 py-1.5 rounded-full font-sans shadow-2xs">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#087FE5]" />
+              ENTERPRISE CONSULTING &amp; ACADEMY DESK
             </span>
-            <h3 className="text-2xl sm:text-3xl font-bold text-[#071B49] font-outfit">
+            <h3 className="text-2xl sm:text-3xl font-extrabold text-[#071B49] font-sans tracking-tight">
               {COMPANY_INFO.name}
             </h3>
-            <div className="space-y-2 text-xs sm:text-sm text-slate-600">
-              <p className="flex items-start gap-2.5">
-                <MapPin className="w-4 h-4 text-[#087FE5] flex-shrink-0 mt-0.5" />
-                <span>{COMPANY_INFO.address}</span>
-              </p>
-              <p className="flex items-center gap-2.5">
+            <div className="flex flex-wrap items-center gap-3 pt-1">
+              <a
+                href={`tel:${COMPANY_INFO.primaryPhone}`}
+                className="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-white border border-slate-200/90 hover:border-[#087FE5] text-xs sm:text-sm font-semibold text-[#071B49] shadow-2xs transition-colors"
+              >
                 <PhoneCall className="w-4 h-4 text-[#087FE5] flex-shrink-0" />
-                <span>{COMPANY_INFO.primaryPhone} | +91 93108 57867</span>
-              </p>
-              <p className="flex items-center gap-2.5">
+                <span>{COMPANY_INFO.primaryPhone}</span>
+              </a>
+              <a
+                href={`mailto:${COMPANY_INFO.primaryEmail}`}
+                className="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-white border border-slate-200/90 hover:border-[#087FE5] text-xs sm:text-sm font-semibold text-[#071B49] shadow-2xs transition-colors"
+              >
                 <Mail className="w-4 h-4 text-[#087FE5] flex-shrink-0" />
                 <span>{COMPANY_INFO.primaryEmail}</span>
-              </p>
+              </a>
             </div>
-            <p className="text-xs text-slate-500">
+            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-sans">
               Consulting center &amp; talent academy supporting enterprise clients across India, the Middle East, and international operating corridors.
             </p>
           </div>
 
-          <div className="flex flex-col sm:flex-row gap-3.5 flex-shrink-0 w-full sm:w-auto">
+          <div className="flex flex-col sm:flex-row gap-3.5 flex-shrink-0 w-full lg:w-auto relative z-10">
             <Link
               to="/contact"
-              className="px-7 py-3.5 rounded-xl bg-gradient-to-r from-[#063B83] via-[#087FE5] to-[#08B9E8] text-white text-xs sm:text-sm font-semibold uppercase tracking-wider transition-all shadow-md hover:shadow-xl active:scale-95 text-center"
+              className="px-7 py-3.5 rounded-xl bg-gradient-to-r from-[#063B83] via-[#087FE5] to-[#08B9E8] text-white text-xs sm:text-sm font-bold uppercase tracking-wider transition-all shadow-lg shadow-[#087FE5]/25 hover:shadow-xl text-center font-sans"
             >
               CONNECT WITH LEADERSHIP
             </Link>
             <Link
               to="/training"
-              className="px-6 py-3.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs sm:text-sm font-semibold uppercase tracking-wider transition-all text-center"
+              className="px-6 py-3.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-[#071B49] text-xs sm:text-sm font-bold uppercase tracking-wider transition-all text-center shadow-2xs font-sans"
             >
               EXPLORE ACADEMY
             </Link>

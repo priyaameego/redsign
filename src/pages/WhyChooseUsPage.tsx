@@ -209,187 +209,117 @@ export const WhyChooseUsPage: React.FC = () => {
       </nav>
 
       {/* =========================================================================
-          2. LUXURY HERO BANNER WITH BALANCED DUAL-COLUMN SHOWCASE
+          2. CINEMATIC HERO BANNER WITH KEN BURNS MOTION BACKGROUND
       ========================================================================= */}
-      <section className="relative w-full overflow-hidden bg-[#071B49] py-16 sm:py-20 lg:py-24 text-white border-b border-blue-900/40">
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-            {/* Left Column */}
-            <motion.div
-              style={{ y: heroTextY, opacity: heroOpacity }}
-              className="lg:col-span-7 space-y-5"
-            >
-              <motion.div
-                initial={{ opacity: 0, y: 20, filter: 'blur(6px)' }}
-                animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-                transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-                className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-white/10 border border-white/15 text-blue-100 text-xs font-semibold tracking-wider uppercase font-mono"
-              >
-                <span className="w-1.5 h-1.5 rounded-full bg-[#38BDF8]"></span>
-                <span>THE ZISANTECH ENTERPRISE ADVANTAGE</span>
-              </motion.div>
-
-              <motion.h1
-                initial={{ opacity: 0, y: 30, filter: 'blur(8px)' }}
-                animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-                transition={{ duration: 0.7, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-                className="text-3xl sm:text-4xl md:text-5xl lg:text-[46px] font-semibold text-white leading-[1.14] font-outfit tracking-[-0.02em]"
-              >
-                Specialized Enterprise Advisory &amp;{' '}
-                <span className="text-[#38BDF8]">
-                  Digital Cloud Engineering
-                </span>
-              </motion.h1>
-
-              <motion.p
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.2 }}
-                className="text-xs sm:text-[13px] font-bold tracking-widest uppercase text-[#38BDF8] font-mono flex items-center gap-2"
-              >
-                <span className="w-5 h-0.5 bg-[#38BDF8] rounded-full inline-block"></span>
-                <span>ARCHITECTURAL MASTERY • STATUTORY AUTOMATION • 24/7 HYPERCARE</span>
-              </motion.p>
-
-              <motion.p
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.25 }}
-                className="text-sm sm:text-base text-slate-200/90 leading-relaxed font-normal max-w-xl drop-shadow-sm"
-              >
-                We combine deep technical mastery, client-focused agility, and dedicated post-deployment SLA support to ensure your technology investments deliver enduring operational velocity and total statutory peace of mind.
-              </motion.p>
-
-              <motion.div
-                initial={{ opacity: 0, y: 20, scale: 0.96 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                transition={{ duration: 0.5, delay: 0.35, ease: [0.16, 1, 0.3, 1] }}
-                className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5"
-              >
-                <Link
-                  to="/contact"
-                  className="px-7 py-3.5 bg-gradient-to-r from-[#063B83] via-[#087FE5] to-[#38BDF8] hover:from-[#087FE5] hover:to-[#063B83] text-white text-xs sm:text-sm font-semibold tracking-wider uppercase rounded-xl shadow-xl shadow-[#087FE5]/35 hover:shadow-2xl transition-all flex items-center justify-center gap-2 group hover:-translate-y-0.5 active:scale-95 cursor-pointer text-center"
-                >
-                  <span>CONNECT WITH AN ARCHITECT</span>
-                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1.5 transition-transform" />
-                </Link>
-
-                <a
-                  href="#pillars"
-                  className="px-6 py-3.5 bg-white/10 hover:bg-white/20 text-white font-medium text-xs sm:text-sm tracking-wider uppercase rounded-xl backdrop-blur-md border border-white/25 transition-all hover:-translate-y-0.5 active:scale-95 cursor-pointer text-center"
-                >
-                  EXPLORE OUR 6 PILLARS
-                </a>
-              </motion.div>
-
-              {/* Trust Checkpoints */}
-              <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ duration: 0.6, delay: 0.45 }}
-                className="pt-3 flex flex-wrap items-center gap-4 text-[11px] sm:text-xs text-slate-300 font-mono"
-              >
-                <span className="flex items-center gap-1.5 text-slate-200">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-[#38BDF8]" />
-                  Clean-Core Standard
-                </span>
-                <span className="text-slate-600">•</span>
-                <span className="flex items-center gap-1.5 text-slate-200">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-[#38BDF8]" />
-                  Sub-Second GST/IRN
-                </span>
-                <span className="text-slate-600">•</span>
-                <span className="flex items-center gap-1.5 text-slate-200">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-[#38BDF8]" />
-                  24/7 SLA Hypercare
-                </span>
-              </motion.div>
-            </motion.div>
-
-            {/* Right Visual Card Showcase Column */}
-            <motion.div
-              initial={{ opacity: 0, scale: 0.92, y: 20 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-              className="lg:col-span-5 relative"
-            >
-              <div className="absolute -inset-2 bg-gradient-to-r from-[#087FE5]/35 via-[#38BDF8]/20 to-[#08B9E8]/30 rounded-3xl blur-2xl opacity-75 group-hover:opacity-100 transition-opacity pointer-events-none" />
-
-              <div className="relative rounded-3xl overflow-hidden border-2 border-white/20 shadow-[0_25px_60px_-15px_rgba(8,127,229,0.4)] bg-[#03091e] group">
-                <img
-                  src="/hero_sap_consulting_2.jpg"
-                  alt="Why Choose ZisanTech Enterprise Technology - Senior Architecture Advisory"
-                  className="w-full h-[320px] sm:h-[380px] lg:h-[400px] object-cover object-center transition-transform duration-700 ease-out group-hover:scale-108 filter brightness-[0.95] contrast-[1.08]"
-                  onError={(e) => {
-                    const target = e.target as HTMLImageElement;
-                    target.src = '/hero_sap_boardroom_luxury.jpg';
-                  }}
-                />
-
-                <div className="absolute inset-0 bg-gradient-to-t from-[#02081c] via-[#02081c]/35 to-transparent pointer-events-none" />
-                <div className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-1000 ease-in-out bg-gradient-to-r from-transparent via-white/25 to-transparent pointer-events-none" />
-
-                <div className="absolute top-4 left-4 inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#040e28]/90 backdrop-blur-md border border-white/20 text-white text-[11px] font-mono shadow-xl">
-                  <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
-                  <span className="font-bold text-slate-100 uppercase tracking-wider">RISE WITH SAP PRACTICE</span>
-                </div>
-
-                <div className="absolute bottom-4 left-4 right-4 bg-[#05143A]/90 backdrop-blur-md rounded-2xl p-4 border border-white/20 shadow-2xl flex items-center justify-between text-white">
-                  <div className="space-y-0.5">
-                    <span className="text-[10px] font-mono text-[#38BDF8] uppercase font-bold tracking-wider">
-                      DELIVERY COMMITMENT
-                    </span>
-                    <p className="text-xl sm:text-2xl font-extrabold font-outfit text-white">
-                      100% Milestone Track
-                    </p>
-                    <p className="text-[11px] text-slate-300 font-medium">
-                      Senior Architect Oversight • Zero Surprises
-                    </p>
-                  </div>
-                  <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-[#087FE5] to-[#38BDF8] text-white flex items-center justify-center flex-shrink-0 shadow-lg shadow-[#087FE5]/40 ml-3">
-                    <ShieldCheck className="w-6 h-6 text-white" />
-                  </div>
-                </div>
-              </div>
-            </motion.div>
-          </div>
+      <section className="relative min-h-[480px] lg:min-h-[520px] bg-[#020b1e] text-white overflow-hidden flex items-center border-b border-white/10">
+        {/* Background Visual with Cinematic Ken Burns Slow Pan/Zoom */}
+        <div className="absolute inset-0 overflow-hidden pointer-events-none">
+          <motion.img
+            src="/hero_sap_consulting_2.jpg"
+            alt="Why Choose ZisanTech Enterprise Technology"
+            animate={{
+              scale: [1.02, 1.12],
+              x: [0, -12],
+              y: [0, -6]
+            }}
+            transition={{
+              duration: 16,
+              repeat: Infinity,
+              repeatType: 'reverse',
+              ease: [0.25, 0.1, 0.25, 1]
+            }}
+            className="w-full h-full object-cover object-center filter brightness-[0.70] contrast-[1.15]"
+            onError={(e) => {
+              (e.currentTarget as HTMLImageElement).src = '/hero_sap_boardroom_luxury.jpg';
+            }}
+          />
         </div>
-      </section>
 
-      {/* Verified Strengths Strip */}
-      <section className="relative z-20 -mt-8 sm:-mt-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
-          {[
-            { value: '100%', label: 'Delivery Commitment', sub: 'Milestone-governed execution' },
-            { value: 'Clean Core', label: 'Architecture Standard', sub: 'Zero modification upgrades' },
-            { value: '< 3s', label: 'E-Invoice API Latency', sub: 'Instantaneous NIC compliance' },
-            { value: '24/7', label: 'SLA Support Coverage', sub: 'Dedicated production hypercare' }
-          ].map((st, idx) => (
+        {/* Digital Transformation Multi-Layer Lighting Overlays */}
+        <div className="absolute inset-0 bg-gradient-to-r from-[#020b1e]/98 via-[#031535]/85 to-[#020b1e]/60 pointer-events-none" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_40%,rgba(8,127,229,0.28)_0%,transparent_65%)] pointer-events-none" />
+
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20 w-full">
+          <motion.div
+            style={{ y: heroTextY, opacity: heroOpacity }}
+            className="max-w-3xl space-y-5"
+          >
             <motion.div
-              key={idx}
-              initial={{ opacity: 0, y: 35, scale: 0.94 }}
-              whileInView={{ opacity: 1, y: 0, scale: 1 }}
-              viewport={{ once: false, amount: 0.25 }}
-              transition={{ duration: 0.5, delay: idx * 0.08, ease: [0.16, 1, 0.3, 1] }}
-              whileHover={{
-                y: -6,
-                scale: 1.025,
-                boxShadow: '0 20px 30px -10px rgba(8, 127, 229, 0.25)',
-                borderColor: '#087FE5'
-              }}
-              className="bg-white p-5 sm:p-6 rounded-2xl shadow-lg shadow-slate-900/5 border border-slate-200/90 transition-all duration-300 group cursor-default"
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5 }}
+              className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/20 text-[#38bdf8] text-xs font-bold tracking-wider uppercase font-sans backdrop-blur-md"
             >
-              <span className="text-2xl sm:text-3xl font-extrabold text-[#071B49] group-hover:text-[#087FE5] transition-colors font-outfit block">
-                {st.value}
-              </span>
-              <p className="text-xs sm:text-[13px] font-bold text-slate-800 mt-1 uppercase tracking-wider font-mono">
-                {st.label}
-              </p>
-              <p className="text-[11px] sm:text-xs text-slate-500 mt-0.5 font-normal">
-                {st.sub}
-              </p>
+              <span className="w-1.5 h-1.5 rounded-full bg-[#38BDF8]" />
+              <span>THE ZISANTECH ENTERPRISE ADVANTAGE</span>
             </motion.div>
-          ))}
+
+            <motion.h1
+              initial={{ opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.65, delay: 0.1 }}
+              className="text-3xl sm:text-4xl md:text-5xl lg:text-[52px] font-extrabold text-white leading-[1.12] font-sans tracking-tight"
+            >
+              Specialized Enterprise Advisory &amp;{' '}
+              <span className="text-[#38bdf8]">
+                Digital Cloud Engineering
+              </span>
+            </motion.h1>
+
+            <motion.p
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.55, delay: 0.2 }}
+              className="text-sm sm:text-base text-slate-200 leading-relaxed font-sans max-w-2xl"
+            >
+              We combine deep technical mastery, client-focused agility, and dedicated post-deployment SLA support to ensure your technology investments deliver enduring operational velocity and total statutory peace of mind.
+            </motion.p>
+
+            <motion.div
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.3 }}
+              className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5"
+            >
+              <Link
+                to="/contact"
+                className="px-7 py-3.5 bg-gradient-to-r from-[#063B83] via-[#087FE5] to-[#38BDF8] hover:from-[#087FE5] hover:to-[#063B83] text-white text-xs sm:text-sm font-bold tracking-wider uppercase rounded-xl shadow-xl shadow-[#087FE5]/35 transition-all flex items-center justify-center gap-2 group cursor-pointer text-center font-sans"
+              >
+                <span>CONNECT WITH AN ARCHITECT</span>
+                <ArrowRight className="w-4 h-4 group-hover:translate-x-1.5 transition-transform" />
+              </Link>
+
+              <a
+                href="#pillars"
+                className="px-6 py-3.5 bg-white/10 hover:bg-white/20 text-white font-semibold text-xs sm:text-sm tracking-wider uppercase rounded-xl backdrop-blur-md border border-white/25 transition-all cursor-pointer text-center font-sans"
+              >
+                EXPLORE OUR 6 PILLARS
+              </a>
+            </motion.div>
+
+            {/* Trust Checkpoints */}
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.6, delay: 0.4 }}
+              className="pt-3 flex flex-wrap items-center gap-4 text-xs text-slate-300 font-sans"
+            >
+              <span className="flex items-center gap-1.5 text-slate-200">
+                <CheckCircle2 className="w-3.5 h-3.5 text-[#38BDF8]" />
+                Clean-Core Standard
+              </span>
+              <span className="text-slate-600">•</span>
+              <span className="flex items-center gap-1.5 text-slate-200">
+                <CheckCircle2 className="w-3.5 h-3.5 text-[#38BDF8]" />
+                Sub-Second GST/IRN
+              </span>
+              <span className="text-slate-600">•</span>
+              <span className="flex items-center gap-1.5 text-slate-200">
+                <CheckCircle2 className="w-3.5 h-3.5 text-[#38BDF8]" />
+                24/7 SLA Hypercare
+              </span>
+            </motion.div>
+          </motion.div>
         </div>
       </section>
 
@@ -463,66 +393,75 @@ export const WhyChooseUsPage: React.FC = () => {
         </div>
       </section>
 
-      {/* Comparative Matrix: ZisanTech vs Traditional IT Vendors */}
-      <section className="py-16 sm:py-24 bg-[#f8fafc] border-y border-slate-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      {/* Enterprise Governance & Delivery Assurance */}
+      <section className="py-16 sm:py-24 bg-[#04102b] text-white relative overflow-hidden">
+        <div className="absolute top-0 right-1/4 w-96 h-96 bg-[radial-gradient(circle_at_50%_0%,rgba(8,127,229,0.20),transparent_70%)] pointer-events-none" />
+        <div className="absolute bottom-0 left-1/4 w-96 h-96 bg-[radial-gradient(circle_at_50%_100%,rgba(8,185,232,0.14),transparent_70%)] pointer-events-none" />
+
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <motion.div
-            initial={{ opacity: 0, y: 30, filter: 'blur(6px)' }}
-            whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-            viewport={{ once: false, amount: 0.25 }}
-            transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-            className="text-center max-w-2xl mx-auto mb-14 space-y-3"
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.6 }}
+            className="text-center max-w-2xl mx-auto mb-12 space-y-3"
           >
-            <span className="text-xs font-bold uppercase tracking-widest text-[#087FE5] font-mono">
-              THE STRATEGIC CONTRAST
+            <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 border border-white/15 text-[11px] font-bold uppercase tracking-widest text-[#38BDF8] font-sans">
+              ENTERPRISE GOVERNANCE
             </span>
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-semibold text-[#071B49] font-outfit">
-              How ZisanTech Compares
+            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white font-sans tracking-tight">
+              The ZisanTech Delivery Standard
             </h2>
-            <p className="text-xs sm:text-sm text-slate-600">
-              Clear, transparent operational differences between our dedicated practice and generic corporate systems integrators.
+            <p className="text-xs sm:text-sm text-slate-300 font-sans">
+              Every engagement is governed by principal-level oversight, clean-core engineering, and measurable operational accountability.
             </p>
           </motion.div>
 
-          <div className="overflow-x-auto">
-            <div className="min-w-[680px] bg-white rounded-3xl border border-slate-200 shadow-md overflow-hidden">
-              <table className="w-full text-left border-collapse">
-                <thead>
-                  <tr className="bg-[#05143A] text-white">
-                    <th className="py-4 px-6 text-xs font-bold font-mono uppercase tracking-wider w-1/4">
-                      Evaluation Dimension
-                    </th>
-                    <th className="py-4 px-6 text-xs font-bold font-mono uppercase tracking-wider text-[#38BDF8] w-3/8 bg-[#071B49]">
-                      ✓ ZisanTech Enterprise Practice
-                    </th>
-                    <th className="py-4 px-6 text-xs font-bold font-mono uppercase tracking-wider text-slate-400 w-3/8">
-                      Traditional Generic IT Vendors
-                    </th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-slate-100 text-xs sm:text-sm">
-                  {comparisonRows.map((r, idx) => (
-                    <tr key={idx} className="hover:bg-blue-50/30 transition-colors">
-                      <td className="py-4 px-6 font-bold text-[#071B49] font-outfit">
-                        {r.dimension}
-                      </td>
-                      <td className="py-4 px-6 font-medium text-[#063B83] bg-blue-50/20">
-                        <div className="flex items-start gap-2">
-                          <CheckCircle2 className="w-4 h-4 text-[#087FE5] flex-shrink-0 mt-0.5" />
-                          <span>{r.zisan}</span>
-                        </div>
-                      </td>
-                      <td className="py-4 px-6 text-slate-500">
-                        <div className="flex items-start gap-2">
-                          <X className="w-4 h-4 text-slate-400 flex-shrink-0 mt-0.5" />
-                          <span>{r.others}</span>
-                        </div>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {[
+              {
+                num: '01',
+                title: 'Principal-Led Architecture',
+                desc: 'Senior SAP architects actively lead every sprint from discovery through go-live—never handed off to junior teams.'
+              },
+              {
+                num: '02',
+                title: 'Zero-Disruption Cutover',
+                desc: 'Rehearsed weekend blackout runbooks, automated data validation, and rollback safeguards protect live operations.'
+              },
+              {
+                num: '03',
+                title: 'Statutory-First Engineering',
+                desc: 'Native sub-second GST, E-Invoice, and E-Way Bill compliance engineered directly into your SAP S/4HANA core.'
+              },
+              {
+                num: '04',
+                title: 'Self-Sufficient Client Teams',
+                desc: 'Hands-on sandbox enablement and versioned runbooks empower your internal IT team for long-term independence.'
+              }
+            ].map((item, idx) => (
+              <motion.div
+                key={idx}
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.5, delay: idx * 0.08 }}
+                className="p-6 sm:p-7 rounded-3xl bg-white/5 hover:bg-white/10 border border-white/15 hover:border-[#38BDF8]/50 backdrop-blur-md transition-all duration-300 space-y-4 group"
+              >
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-extrabold font-mono text-[#38BDF8] bg-[#087FE5]/20 border border-[#38BDF8]/30 px-3 py-1 rounded-full">
+                    {item.num}
+                  </span>
+                  <ShieldCheck className="w-5 h-5 text-[#38BDF8] opacity-80 group-hover:opacity-100 transition-opacity" />
+                </div>
+                <h3 className="text-base sm:text-lg font-bold text-white font-sans">
+                  {item.title}
+                </h3>
+                <p className="text-xs sm:text-[13px] text-slate-300 leading-relaxed font-sans">
+                  {item.desc}
+                </p>
+              </motion.div>
+            ))}
           </div>
         </div>
       </section>

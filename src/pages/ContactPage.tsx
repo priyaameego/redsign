@@ -198,10 +198,37 @@ export const ContactPage: React.FC = () => {
     <div className="min-h-screen bg-slate-50 text-slate-800 flex flex-col justify-between">
       <div>
         {/* =========================================================================
-            1. HERO / BANNER SECTION (Dual-Column Luxury Architecture Showcase)
+            1. CINEMATIC HERO BANNER WITH KEN BURNS MOTION BACKGROUND
         ========================================================================= */}
-        <section className="relative bg-[#071B49] text-white pt-12 pb-20 lg:pt-16 lg:pb-28 overflow-hidden border-b border-blue-900/40">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <section className="relative min-h-[460px] lg:min-h-[500px] bg-[#020b1e] text-white pt-12 pb-20 lg:pt-16 lg:pb-24 overflow-hidden border-b border-white/10 flex items-center">
+          {/* Background Visual with Cinematic Ken Burns Slow Pan/Zoom */}
+          <div className="absolute inset-0 overflow-hidden pointer-events-none">
+            <motion.img
+              src="/cand_office_wide.jpg"
+              alt="ZisanTech Enterprise Technology Center"
+              animate={{
+                scale: [1.02, 1.12],
+                x: [0, -12],
+                y: [0, -6]
+              }}
+              transition={{
+                duration: 16,
+                repeat: Infinity,
+                repeatType: 'reverse',
+                ease: [0.25, 0.1, 0.25, 1]
+              }}
+              className="w-full h-full object-cover object-center filter brightness-[0.70] contrast-[1.15]"
+              onError={(e) => {
+                (e.currentTarget as HTMLImageElement).src = '/hero_sap_boardroom_luxury.jpg';
+              }}
+            />
+          </div>
+
+          {/* Digital Transformation Multi-Layer Lighting Overlays */}
+          <div className="absolute inset-0 bg-gradient-to-r from-[#020b1e]/98 via-[#031535]/85 to-[#020b1e]/60 pointer-events-none" />
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_40%,rgba(8,127,229,0.28)_0%,transparent_65%)] pointer-events-none" />
+
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
             {/* Breadcrumb Navigation */}
             <motion.nav
               initial={{ opacity: 0, y: -8 }}
@@ -217,116 +244,52 @@ export const ContactPage: React.FC = () => {
               <span className="text-white font-semibold">Contact Us</span>
             </motion.nav>
 
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
-              {/* Left Column: Heading, Subtitle & Trust Badges */}
-              <motion.div
-                initial={{ opacity: 0, x: -24 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.55, ease: 'easeOut' }}
-                className="lg:col-span-7 space-y-6"
-              >
-                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-md bg-white/10 border border-white/15 text-blue-100 text-xs font-semibold tracking-wider uppercase">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#38BDF8]" />
-                  Enterprise Advisory &amp; Solutions Desk
-                </div>
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.55, ease: 'easeOut' }}
+              className="max-w-3xl space-y-5"
+            >
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/20 text-[#38bdf8] text-xs font-bold tracking-wider uppercase font-sans backdrop-blur-md">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#38BDF8]" />
+                Enterprise Advisory &amp; Solutions Desk
+              </div>
 
-                <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-[1.18] font-outfit">
-                  Connect With Our Certified SAP Architects &amp; Advisory Team
-                </h1>
+              <h1 className="text-3xl sm:text-4xl lg:text-[50px] font-extrabold text-white tracking-tight leading-[1.14] font-sans">
+                Connect With Our Certified{' '}
+                <span className="text-[#38bdf8]">SAP Architects &amp; Advisory Team</span>
+              </h1>
 
-                <p className="text-slate-300 text-sm sm:text-base lg:text-lg leading-relaxed max-w-2xl font-light">
-                  Whether you are planning an end-to-end SAP S/4HANA migration, seeking 24/7 mission-critical AMS SLA support, integrating BTP cloud workflows, or empowering your enterprise workforce through structured training, our senior practice leaders are ready to assist.
-                </p>
-
-                {/* Trust Metrics Pill Strip */}
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
-                  <div className="flex items-center gap-2.5 p-3 rounded-xl bg-white/5 border border-white/10 backdrop-blur-sm">
-                    <Clock className="w-4 h-4 text-[#38BDF8] shrink-0" />
-                    <div>
-                      <div className="text-[11px] font-bold text-white tracking-tight">&lt; 4 Hours Response</div>
-                      <div className="text-[10px] text-slate-400">Guaranteed business SLA</div>
-                    </div>
-                  </div>
-
-                  <div className="flex items-center gap-2.5 p-3 rounded-xl bg-white/5 border border-white/10 backdrop-blur-sm">
-                    <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
-                    <div>
-                      <div className="text-[11px] font-bold text-white tracking-tight">Mutual NDA Protected</div>
-                      <div className="text-[10px] text-slate-400">Confidential architecture review</div>
-                    </div>
-                  </div>
-
-                  <div className="flex items-center gap-2.5 p-3 rounded-xl bg-white/5 border border-white/10 backdrop-blur-sm">
-                    <CheckCircle2 className="w-4 h-4 text-[#38BDF8] shrink-0" />
-                    <div>
-                      <div className="text-[11px] font-bold text-white tracking-tight">Zero-Obligation Audit</div>
-                      <div className="text-[10px] text-slate-400">Technical scoping evaluation</div>
-                    </div>
-                  </div>
-                </div>
-              </motion.div>
-
-              {/* Right Column: High-Res Visual Showcase Card */}
-              <motion.div
-                initial={{ opacity: 0, x: 24 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.55, delay: 0.1, ease: 'easeOut' }}
-                className="lg:col-span-5 relative"
-              >
-                <div className="relative rounded-3xl overflow-hidden border border-white/15 shadow-2xl shadow-blue-950/60 group">
-                  <div className="aspect-[4/3] sm:aspect-[16/11] overflow-hidden bg-slate-900">
-                    <img
-                      src="/cand_office_wide.jpg"
-                      alt="ZisanTech Enterprise Technology Center and Advisory Boardroom"
-                      className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 brightness-[0.92]"
-                    />
-                  </div>
-
-                  {/* Gradient Overlay */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#071B49]/90 via-[#071B49]/35 to-transparent pointer-events-none" />
-
-                  {/* Top Floating Badge */}
-                  <div className="absolute top-4 left-4 right-4 flex items-center justify-between">
-                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#071B49]/80 backdrop-blur-md border border-white/20 text-white text-[11px] font-medium">
-                      <Building2 className="w-3.5 h-3.5 text-cyan-400" />
-                      Noida Technology Center
-                    </span>
-                    <span className="px-2.5 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[10px] font-semibold tracking-wider uppercase font-mono">
-                      Active SLA Support
-                    </span>
-                  </div>
-
-                  {/* Bottom Information Strip */}
-                  <div className="absolute bottom-4 left-4 right-4 p-4 rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 text-white space-y-1">
-                    <div className="flex items-center justify-between">
-                      <span className="text-xs font-bold text-white uppercase tracking-wider">
-                        120+ Enterprises Supported
-                      </span>
-                      <span className="text-xs text-cyan-300 font-mono">India • Global</span>
-                    </div>
-                    <p className="text-[11px] text-slate-200 font-light leading-snug">
-                      High-availability SAP architecture consulting, GST compliance bridges, and multi-plant production support.
-                    </p>
-                  </div>
-                </div>
-              </motion.div>
-            </div>
+              <p className="text-slate-200 text-sm sm:text-base lg:text-lg leading-relaxed max-w-2xl font-sans">
+                Whether you are planning an end-to-end SAP S/4HANA migration, seeking 24/7 mission-critical AMS SLA support, integrating BTP cloud workflows, or empowering your enterprise workforce through structured training, our senior practice leaders are ready to assist.
+              </p>
+            </motion.div>
           </div>
         </section>
 
         {/* =========================================================================
-            2. FOUR KEY DIRECT CONTACT CHANNELS
+            2. FOUR KEY DIRECT CONTACT CHANNELS (Luxury Executive Cards)
         ========================================================================= */}
-        <section className="relative -mt-10 lg:-mt-12 z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+        <section className="relative py-14 sm:py-20 z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center max-w-2xl mx-auto mb-10 space-y-2">
+            <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-blue-50 border border-blue-200/70 text-[11px] font-bold uppercase tracking-widest text-[#087FE5] font-sans">
+              DIRECT ADVISORY CHANNELS
+            </span>
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#071B49] font-sans tracking-tight">
+              Connect With Our Practice Desk
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
             {/* 1. Phone Support */}
             <motion.div
               initial={{ opacity: 0, y: 15 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.35, delay: 0.05 }}
-              className="bg-white p-6 rounded-2xl border border-slate-200/90 shadow-md hover:shadow-xl hover:border-[#087FE5]/40 transition-all duration-300 group flex flex-col justify-between"
+              className="relative bg-gradient-to-br from-white via-white to-[#f4f8fe] p-6 rounded-3xl border border-slate-200/90 shadow-md hover:shadow-xl hover:border-[#087FE5]/50 transition-all duration-300 group flex flex-col justify-between overflow-hidden"
             >
+              <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#063B83] via-[#087FE5] to-[#38BDF8]" />
               <div className="space-y-3">
                 <div className="w-12 h-12 rounded-xl bg-blue-50 text-[#087FE5] flex items-center justify-center group-hover:scale-110 group-hover:bg-[#087FE5] group-hover:text-white transition-all duration-300 shadow-xs">
                   <PhoneCall className="w-5 h-5" />
@@ -342,12 +305,6 @@ export const ContactPage: React.FC = () => {
                   >
                     {COMPANY_INFO.primaryPhone}
                   </a>
-                  <a
-                    href="tel:+919310857867"
-                    className="text-xs font-medium text-slate-600 hover:text-[#087FE5] block transition-colors"
-                  >
-                    +91 93108 57867 (Support Desk)
-                  </a>
                 </div>
               </div>
               <div className="pt-4 mt-4 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
@@ -362,8 +319,9 @@ export const ContactPage: React.FC = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.35, delay: 0.1 }}
-              className="bg-white p-6 rounded-2xl border border-slate-200/90 shadow-md hover:shadow-xl hover:border-[#087FE5]/40 transition-all duration-300 group flex flex-col justify-between"
+              className="relative bg-gradient-to-br from-white via-white to-[#f4f8fe] p-6 rounded-3xl border border-slate-200/90 shadow-md hover:shadow-xl hover:border-[#087FE5]/50 transition-all duration-300 group flex flex-col justify-between overflow-hidden"
             >
+              <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#063B83] via-[#087FE5] to-[#38BDF8]" />
               <div className="space-y-3">
                 <div className="w-12 h-12 rounded-xl bg-blue-50 text-[#087FE5] flex items-center justify-center group-hover:scale-110 group-hover:bg-[#087FE5] group-hover:text-white transition-all duration-300 shadow-xs">
                   <Mail className="w-5 h-5" />
@@ -394,23 +352,24 @@ export const ContactPage: React.FC = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.35, delay: 0.15 }}
-              className="bg-white p-6 rounded-2xl border border-slate-200/90 shadow-md hover:shadow-xl hover:border-[#087FE5]/40 transition-all duration-300 group flex flex-col justify-between"
+              className="relative bg-gradient-to-br from-white via-white to-[#f4f8fe] p-6 rounded-3xl border border-slate-200/90 shadow-md hover:shadow-xl hover:border-[#087FE5]/50 transition-all duration-300 group flex flex-col justify-between overflow-hidden"
             >
+              <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#063B83] via-[#087FE5] to-[#38BDF8]" />
               <div className="space-y-3">
                 <div className="w-12 h-12 rounded-xl bg-blue-50 text-[#087FE5] flex items-center justify-center group-hover:scale-110 group-hover:bg-[#087FE5] group-hover:text-white transition-all duration-300 shadow-xs">
                   <MapPin className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="text-base font-bold text-[#071B49]">Headquarters</h3>
-                  <p className="text-xs text-slate-500 mt-0.5">Technology Center & Training Labs</p>
+                  <h3 className="text-base font-bold text-[#071B49]">Executive Briefings</h3>
+                  <p className="text-xs text-slate-500 mt-0.5">Architecture Discovery &amp; Labs</p>
                 </div>
                 <div className="pt-1 text-xs text-slate-700 leading-relaxed font-medium">
-                  {COMPANY_INFO.address}
+                  India • Middle East • Global Delivery
                 </div>
               </div>
               <div className="pt-4 mt-4 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
-                <span>In-Person Briefings</span>
-                <a href="#location-map" className="text-[#087FE5] font-semibold hover:underline">View Map &rarr;</a>
+                <span>Direct Architect Access</span>
+                <a href="#location-map" className="text-[#087FE5] font-semibold hover:underline group-hover:translate-x-1 transition-transform">Book Session &rarr;</a>
               </div>
             </motion.div>
 
@@ -420,8 +379,9 @@ export const ContactPage: React.FC = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.35, delay: 0.2 }}
-              className="bg-white p-6 rounded-2xl border border-slate-200/90 shadow-md hover:shadow-xl hover:border-[#087FE5]/40 transition-all duration-300 group flex flex-col justify-between"
+              className="relative bg-gradient-to-br from-white via-white to-[#f4f8fe] p-6 rounded-3xl border border-slate-200/90 shadow-md hover:shadow-xl hover:border-[#087FE5]/50 transition-all duration-300 group flex flex-col justify-between overflow-hidden"
             >
+              <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#063B83] via-[#087FE5] to-[#38BDF8]" />
               <div className="space-y-3">
                 <div className="w-12 h-12 rounded-xl bg-blue-50 text-[#087FE5] flex items-center justify-center group-hover:scale-110 group-hover:bg-[#087FE5] group-hover:text-white transition-all duration-300 shadow-xs">
                   <Headphones className="w-5 h-5" />
@@ -791,101 +751,97 @@ export const ContactPage: React.FC = () => {
                 </div>
               </div>
 
-              {/* Right Column (Cols 8-12): Verified Office Location & Interactive Map */}
+              {/* Right Column (Cols 8-12): Executive Advisory Visual & Office Hub */}
               <div id="location-map" className="lg:col-span-5 space-y-6">
-                {/* Office Details Card */}
-                <div className="bg-white rounded-3xl p-6 sm:p-7 border border-slate-200/90 shadow-md space-y-5">
-                  <div className="flex items-start justify-between gap-3 border-b border-slate-100 pb-4">
+                {/* Executive Consultation Visual Card */}
+                <motion.div
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.5 }}
+                  className="relative rounded-3xl overflow-hidden border border-slate-200/90 shadow-lg bg-slate-900 group"
+                >
+                  <div className="aspect-[16/10] w-full overflow-hidden">
+                    <img
+                      src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=1200&q=85"
+                      alt="ZisanTech Enterprise SAP Advisory Consultation"
+                      className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
+                      onError={(e) => {
+                        (e.currentTarget as HTMLImageElement).src = '/women_meeting_hd.jpg';
+                      }}
+                    />
+                  </div>
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#04102b]/85 via-[#04102b]/20 to-transparent pointer-events-none" />
+                  <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between gap-3">
+                    <div className="bg-[#05143A]/85 backdrop-blur-md px-4 py-2.5 rounded-xl border border-white/15">
+                      <span className="text-[10px] font-bold uppercase tracking-widest text-[#38BDF8] font-sans block">
+                        EXECUTIVE ADVISORY DESK
+                      </span>
+                      <span className="text-xs sm:text-sm font-semibold text-white font-sans">
+                        Direct Principal Architect Consultation
+                      </span>
+                    </div>
+                  </div>
+                </motion.div>
+
+                {/* Luxury Dark-Navy Global Delivery Hub Card */}
+                <motion.div
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.5, delay: 0.1 }}
+                  className="relative bg-gradient-to-br from-[#071B49] via-[#063B83] to-[#041d44] text-white rounded-3xl p-6 sm:p-8 border border-[#38BDF8]/30 shadow-[0_20px_50px_-10px_rgba(7,27,73,0.35)] space-y-6 overflow-hidden"
+                >
+                  <div className="absolute top-0 right-0 w-56 h-56 bg-[radial-gradient(circle_at_top_right,rgba(56,189,248,0.22),transparent_70%)] pointer-events-none" />
+                  <div className="absolute bottom-0 left-0 w-44 h-44 bg-[radial-gradient(circle_at_bottom_left,rgba(8,127,229,0.20),transparent_70%)] pointer-events-none" />
+
+                  <div className="flex items-start justify-between gap-3 border-b border-white/15 pb-5 relative z-10">
                     <div>
-                      <span className="text-[11px] font-bold uppercase tracking-wider text-[#087FE5] font-mono">
+                      <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/10 border border-white/20 text-[10px] font-bold uppercase tracking-widest text-[#38BDF8] font-sans">
                         Global Delivery Hub
                       </span>
-                      <h4 className="text-xl font-bold text-[#071B49] mt-0.5">
+                      <h4 className="text-xl sm:text-2xl font-extrabold text-white mt-2 font-sans tracking-tight">
                         ZisanTech Solutions
                       </h4>
-                      <p className="text-xs text-slate-500">Corporate & Technical Operations</p>
+                      <p className="text-xs text-sky-200/80 font-sans mt-0.5">Corporate &amp; Technical Operations</p>
                     </div>
-                    <div className="w-10 h-10 rounded-xl bg-blue-50 text-[#087FE5] flex items-center justify-center shrink-0">
+                    <div className="w-11 h-11 rounded-2xl bg-white/10 border border-white/20 text-[#38BDF8] flex items-center justify-center shrink-0 shadow-md">
                       <Building className="w-5 h-5" />
                     </div>
                   </div>
 
-                  {/* Location Address Details */}
-                  <div className="space-y-3.5 text-xs text-slate-600">
-                    <div className="flex items-start gap-3">
-                      <MapPin className="w-4 h-4 text-[#087FE5] mt-0.5 shrink-0" />
-                      <div>
-                        <strong className="text-slate-800 block text-xs">Official Address:</strong>
-                        <span className="leading-relaxed block mt-0.5">{COMPANY_INFO.address}</span>
-                      </div>
-                    </div>
-
-                    <div className="flex items-start gap-3">
-                      <Clock className="w-4 h-4 text-[#087FE5] mt-0.5 shrink-0" />
-                      <div>
-                        <strong className="text-slate-800 block text-xs">Visiting Hours:</strong>
-                        <span className="block mt-0.5">Monday to Saturday: 9:00 AM – 7:00 PM IST</span>
-                        <span className="text-[11px] text-slate-400 block">Prior appointment recommended for executive briefings</span>
-                      </div>
-                    </div>
-
-                    <div className="flex items-start gap-3">
-                      <ShieldCheck className="w-4 h-4 text-[#087FE5] mt-0.5 shrink-0" />
-                      <div>
-                        <strong className="text-slate-800 block text-xs">Security & Access:</strong>
-                        <span className="block mt-0.5">Dedicated visitor parking, guest Wi-Fi & AV conference boardrooms.</span>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Transit Connectivity Pills */}
-                  <div className="pt-2 border-t border-slate-100 space-y-2">
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
-                      Transit Connectivity
-                    </span>
-                    <div className="grid grid-cols-2 gap-2 text-[11px] text-slate-600 font-medium">
-                      <div className="p-2 rounded-lg bg-slate-50 border border-slate-100">
-                        🚆 Metro: Noida Sector 16 / 15
-                      </div>
-                      <div className="p-2 rounded-lg bg-slate-50 border border-slate-100">
-                        🚗 15 Mins to DND Flyway
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Interactive Map Embed Container */}
-                <div className="rounded-3xl overflow-hidden border border-slate-200/90 shadow-md bg-white">
-                  <div className="p-3 bg-slate-50 border-b border-slate-200 flex items-center justify-between text-xs font-semibold text-slate-700">
-                    <span className="flex items-center gap-1.5 text-[11px]">
-                      <MapPin className="w-3.5 h-3.5 text-[#087FE5]" />
-                      Interactive Geographic Locator
-                    </span>
-                    <a
-                      href="https://maps.google.com/?q=Noida+Sector+3+Uttar+Pradesh+India"
-                      target="_blank"
-                      rel="noreferrer"
-                      className="text-[#087FE5] hover:underline flex items-center gap-1 text-[11px]"
+                  {/* Animated Glassmorphism Inner Cards */}
+                  <div className="space-y-3.5 relative z-10">
+                    <motion.div
+                      whileHover={{ x: 4 }}
+                      transition={{ duration: 0.2 }}
+                      className="p-4 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 backdrop-blur-md flex items-start gap-3.5 transition-colors"
                     >
-                      Open in Maps
-                      <ExternalLink className="w-3 h-3" />
-                    </a>
-                  </div>
+                      <div className="w-9 h-9 rounded-xl bg-[#087FE5]/30 border border-[#38BDF8]/40 text-[#38BDF8] flex items-center justify-center shrink-0 mt-0.5">
+                        <Clock className="w-4 h-4" />
+                      </div>
+                      <div className="space-y-1">
+                        <strong className="text-white block text-xs sm:text-sm font-bold font-sans">Visiting Hours</strong>
+                        <span className="block text-xs text-slate-200 font-sans">Monday to Saturday: 9:00 AM – 7:00 PM IST</span>
+                        <span className="text-[11px] text-sky-200/75 block font-sans">Prior appointment recommended for executive briefings</span>
+                      </div>
+                    </motion.div>
 
-                  <div className="h-64 sm:h-72 w-full relative bg-slate-100">
-                    <iframe
-                      title="ZisanTech Technology Center Location"
-                      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14013.91617267198!2d77.31165749341753!3d28.585375537675718!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390ce4599a0e6945%3A0x77d1326c7e3aa0e8!2sSector%203%2C%20Noida%2C%20Uttar%20Pradesh%20201301!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin"
-                      width="100%"
-                      height="100%"
-                      style={{ border: 0 }}
-                      allowFullScreen
-                      loading="lazy"
-                      referrerPolicy="no-referrer-when-downgrade"
-                      className="w-full h-full filter saturate-[0.85] contrast-[1.05]"
-                    />
+                    <motion.div
+                      whileHover={{ x: 4 }}
+                      transition={{ duration: 0.2 }}
+                      className="p-4 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 backdrop-blur-md flex items-start gap-3.5 transition-colors"
+                    >
+                      <div className="w-9 h-9 rounded-xl bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 flex items-center justify-center shrink-0 mt-0.5">
+                        <ShieldCheck className="w-4 h-4" />
+                      </div>
+                      <div className="space-y-1">
+                        <strong className="text-white block text-xs sm:text-sm font-bold font-sans">Security &amp; Access</strong>
+                        <span className="block text-xs text-slate-200 font-sans leading-relaxed">Dedicated visitor parking, guest Wi-Fi &amp; AV conference boardrooms.</span>
+                      </div>
+                    </motion.div>
                   </div>
-                </div>
+                </motion.div>
               </div>
             </div>
           </div>

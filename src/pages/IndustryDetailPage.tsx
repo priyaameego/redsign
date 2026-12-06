@@ -136,10 +136,41 @@ export const IndustryDetailPage: React.FC<IndustryDetailPageProps> = ({ industry
       </nav>
 
       {/* =========================================================================
-          2. INDUSTRY LUXURY HERO BANNER WITH BALANCED DUAL-COLUMN SHOWCASE
+          2. PREMIUM DUAL-COLUMN HERO BANNER WITH BLENDED BACKGROUND & RIGHT CARD
       ========================================================================= */}
-      <section className="relative w-full overflow-hidden bg-[#071B49] py-16 sm:py-20 lg:py-24 text-white border-b border-blue-900/40">
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="relative min-h-[480px] lg:min-h-[540px] bg-[#020b1e] text-white overflow-hidden flex items-center border-b border-white/10">
+        {/* Cinematic Ken Burns Movable Background Image */}
+        <div className="absolute inset-0 overflow-hidden pointer-events-none">
+          <motion.img
+            src={industry.primaryImage}
+            alt=""
+            animate={{
+              scale: industry.primaryImage === '/manufacturing.jpg' || industry.primaryImage === '/retail.jpg' ? [1.85, 1.94] : [1.02, 1.12],
+              x: [0, -12],
+              y: [0, -6]
+            }}
+            transition={{
+              duration: 16,
+              repeat: Infinity,
+              repeatType: 'reverse',
+              ease: [0.25, 0.1, 0.25, 1]
+            }}
+            className={`w-full h-full object-cover filter brightness-[0.65] contrast-[1.12] ${
+              industry.primaryImage === '/manufacturing.jpg' || industry.primaryImage === '/retail.jpg'
+                ? 'object-top origin-top'
+                : 'object-center'
+            }`}
+            onError={(e) => {
+              (e.currentTarget as HTMLImageElement).src = '/hero_sap_enterprise_luxury.jpg';
+            }}
+          />
+        </div>
+
+        {/* Digital Transformation Multi-Layer Lighting Overlays */}
+        <div className="absolute inset-0 bg-gradient-to-r from-[#020b1e]/90 via-[#031535]/70 to-[#020b1e]/45 pointer-events-none" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_40%,rgba(8,127,229,0.28)_0%,transparent_65%)] pointer-events-none" />
+
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 w-full">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             {/* Left Content Column */}
             <motion.div
@@ -148,66 +179,55 @@ export const IndustryDetailPage: React.FC<IndustryDetailPageProps> = ({ industry
             >
               {/* Industry Pill Badge */}
               <motion.div
-                initial={{ opacity: 0, y: 20, filter: 'blur(6px)' }}
-                animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-                transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-                className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-white/10 border border-white/15 text-blue-100 text-xs font-semibold tracking-wider uppercase font-mono"
+                initial={{ opacity: 0, y: 18 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5 }}
+                className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#020b1e]/75 border border-[#38bdf8]/40 text-white text-xs font-bold tracking-wider uppercase font-sans backdrop-blur-md shadow-sm"
               >
-                <span className="w-1.5 h-1.5 rounded-full bg-[#38BDF8]"></span>
+                <span className="w-1.5 h-1.5 rounded-full bg-[#38BDF8]" />
                 <span>{industry.heroBadge}</span>
               </motion.div>
 
-              {/* Main Title with Staggered Layer-Up Reveal */}
-              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-[46px] font-semibold text-white leading-[1.14] font-outfit tracking-[-0.02em] space-y-2">
+              {/* Main Title */}
+              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-[48px] font-extrabold text-white leading-[1.12] font-sans tracking-tight space-y-1">
                 <motion.span
-                  initial={{ opacity: 0, y: 30, filter: 'blur(8px)' }}
-                  animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-                  transition={{ duration: 0.7, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
+                  initial={{ opacity: 0, y: 24 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.65, delay: 0.1 }}
                   className="block text-white"
                 >
                   {industry.heroHeading}
                 </motion.span>
                 <motion.span
-                  initial={{ opacity: 0, y: 30, filter: 'blur(8px)' }}
-                  animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-                  transition={{ duration: 0.75, delay: 0.45, ease: [0.16, 1, 0.3, 1] }}
-                  className="block font-semibold bg-gradient-to-r from-[#38bdf8] via-[#08B9E8] to-[#60a5fa] bg-clip-text text-transparent drop-shadow-[0_2px_18px_rgba(8,185,232,0.35)]"
+                  initial={{ opacity: 0, y: 24 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.65, delay: 0.25 }}
+                  className="block text-[#38bdf8]"
                 >
                   {industry.heroHighlight}
                 </motion.span>
               </h1>
 
-              {/* Tagline */}
-              <motion.p
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.7 }}
-                className="text-xs sm:text-[13px] font-bold tracking-widest uppercase text-[#38BDF8] font-mono flex items-center gap-2"
-              >
-                <span className="w-5 h-0.5 bg-[#38BDF8] rounded-full inline-block"></span>
-                <span>{industry.tagline}</span>
-              </motion.p>
-
               {/* Description */}
               <motion.p
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 18 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.25 }}
-                className="text-sm sm:text-base text-slate-200/90 leading-relaxed font-normal max-w-xl drop-shadow-sm"
+                transition={{ duration: 0.55, delay: 0.35 }}
+                className="text-sm sm:text-base text-slate-200 leading-relaxed font-sans max-w-2xl"
               >
                 {industry.heroDescription}
               </motion.p>
 
               {/* CTA Buttons */}
               <motion.div
-                initial={{ opacity: 0, y: 20, scale: 0.96 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                transition={{ duration: 0.5, delay: 0.35, ease: [0.16, 1, 0.3, 1] }}
+                initial={{ opacity: 0, y: 18 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: 0.4 }}
                 className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5"
               >
                 <Link
                   to="/contact"
-                  className="px-7 py-3.5 bg-gradient-to-r from-[#063B83] via-[#087FE5] to-[#38BDF8] hover:from-[#087FE5] hover:to-[#063B83] text-white text-xs sm:text-sm font-semibold tracking-wider uppercase rounded-xl shadow-xl shadow-[#087FE5]/35 hover:shadow-2xl transition-all flex items-center justify-center gap-2 group hover:-translate-y-0.5 active:scale-95 cursor-pointer text-center"
+                  className="px-7 py-3.5 bg-gradient-to-r from-[#063B83] via-[#087FE5] to-[#38BDF8] hover:from-[#087FE5] hover:to-[#063B83] text-white text-xs sm:text-sm font-bold tracking-wider uppercase rounded-xl shadow-xl shadow-[#087FE5]/35 transition-all flex items-center justify-center gap-2 group cursor-pointer text-center font-sans"
                 >
                   <span>CONSULT WITH AN ARCHITECT</span>
                   <ArrowRight className="w-4 h-4 group-hover:translate-x-1.5 transition-transform" />
@@ -215,7 +235,7 @@ export const IndustryDetailPage: React.FC<IndustryDetailPageProps> = ({ industry
 
                 <a
                   href="#solutions"
-                  className="px-6 py-3.5 bg-white/10 hover:bg-white/20 text-white font-medium text-xs sm:text-sm tracking-wider uppercase rounded-xl backdrop-blur-md border border-white/25 transition-all hover:-translate-y-0.5 active:scale-95 cursor-pointer text-center"
+                  className="px-6 py-3.5 bg-white/10 hover:bg-white/20 text-white font-semibold text-xs sm:text-sm tracking-wider uppercase rounded-xl backdrop-blur-md border border-white/25 transition-all cursor-pointer text-center font-sans"
                 >
                   EXPLORE ARCHITECTURAL PILLARS
                 </a>
@@ -226,7 +246,7 @@ export const IndustryDetailPage: React.FC<IndustryDetailPageProps> = ({ industry
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ duration: 0.6, delay: 0.45 }}
-                className="pt-3 flex flex-wrap items-center gap-4 text-[11px] sm:text-xs text-slate-300 font-mono"
+                className="pt-3 flex flex-wrap items-center gap-4 text-xs text-slate-300 font-sans"
               >
                 <span className="flex items-center gap-1.5 text-slate-200">
                   <CheckCircle2 className="w-3.5 h-3.5 text-[#38BDF8]" />
@@ -247,92 +267,49 @@ export const IndustryDetailPage: React.FC<IndustryDetailPageProps> = ({ industry
 
             {/* Right Visual Card Showcase Column */}
             <motion.div
-              initial={{ opacity: 0, scale: 0.92, y: 20 }}
+              initial={{ opacity: 0, scale: 0.94, y: 16 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+              transition={{ duration: 0.65, delay: 0.2 }}
               className="lg:col-span-5 relative"
             >
-              {/* Ambient Sapphire Card Glow */}
-              <div className="absolute -inset-2 bg-gradient-to-r from-[#087FE5]/35 via-[#38BDF8]/20 to-[#08B9E8]/30 rounded-3xl blur-2xl opacity-75 group-hover:opacity-100 transition-opacity pointer-events-none" />
-
-              {/* Main Visual Showcase Frame */}
-              <div className="relative rounded-3xl overflow-hidden border-2 border-white/20 shadow-[0_25px_60px_-15px_rgba(8,127,229,0.4)] bg-[#03091e] group">
-                <img
-                  src={industry.primaryImage}
-                  alt={industry.name}
-                  className="w-full h-[320px] sm:h-[380px] lg:h-[400px] object-cover object-center transition-transform duration-700 ease-out group-hover:scale-108 filter brightness-[0.95] contrast-[1.08]"
-                  onError={(e) => {
-                    const target = e.target as HTMLImageElement;
-                    target.src = '/hero_sap_enterprise_luxury.jpg';
-                  }}
-                />
-
-                {/* Layered Vignette for maximum depth */}
-                <div className="absolute inset-0 bg-gradient-to-t from-[#02081c] via-[#02081c]/35 to-transparent pointer-events-none" />
-
-                {/* 3D Diagonal Light Sheen Sweep on hover */}
-                <div className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-1000 ease-in-out bg-gradient-to-r from-transparent via-white/25 to-transparent pointer-events-none" />
-
-                {/* Top Floating Pill: Live Practice Status */}
-                <div className="absolute top-4 left-4 inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#040e28]/90 backdrop-blur-md border border-white/20 text-white text-[11px] font-mono shadow-xl">
-                  <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
-                  <span className="font-bold text-slate-100 uppercase tracking-wider">{industry.name} Practice</span>
+              <div className="relative rounded-3xl overflow-hidden border border-white/20 shadow-[0_25px_60px_-15px_rgba(8,127,229,0.35)] bg-[#03091e]">
+                <div className="h-[260px] sm:h-[300px] lg:h-[320px] w-full overflow-hidden">
+                  <img
+                    src={industry.primaryImage}
+                    alt={industry.name}
+                    className={`w-full h-full object-cover ${
+                      industry.primaryImage === '/manufacturing.jpg' || industry.primaryImage === '/retail.jpg'
+                        ? 'object-top scale-[1.85] origin-top'
+                        : 'object-center'
+                    }`}
+                    onError={(e) => {
+                      (e.currentTarget as HTMLImageElement).src = '/hero_sap_enterprise_luxury.jpg';
+                    }}
+                  />
                 </div>
 
-                {/* Bottom Floating Glassmorphism Metric Card */}
-                <div className="absolute bottom-4 left-4 right-4 bg-[#05143A]/90 backdrop-blur-md rounded-2xl p-4 border border-white/20 shadow-2xl flex items-center justify-between text-white">
-                  <div className="space-y-0.5">
-                    <span className="text-[10px] font-mono text-[#38BDF8] uppercase font-bold tracking-wider">
-                      VERIFIED ARCHITECTURAL BENCHMARK
-                    </span>
-                    <p className="text-xl sm:text-2xl font-extrabold font-outfit text-white">
-                      {industry.stats[0]?.value || 'Production Grade'}
-                    </p>
-                    <p className="text-[11px] text-slate-300 font-medium truncate max-w-[200px] sm:max-w-xs">
-                      {industry.stats[0]?.label || 'Proven Enterprise SLA Standard'}
-                    </p>
+                {/* Bottom Glassmorphism Bar */}
+                <div className="bg-[#05143A]/95 backdrop-blur-md p-4 border-t border-white/15 flex items-center justify-between gap-3">
+                  <div className="flex items-center gap-3">
+                    <div className="w-10 h-10 rounded-xl bg-[#087FE5]/20 border border-[#38bdf8]/40 text-[#38bdf8] flex items-center justify-center flex-shrink-0">
+                      <ShieldCheck className="w-5 h-5" />
+                    </div>
+                    <div>
+                      <div className="text-xs font-extrabold text-white uppercase tracking-wider font-sans">
+                        ENTERPRISE VERIFIED
+                      </div>
+                      <div className="text-[11px] text-slate-300 font-sans">
+                        Clean-Core &amp; SLA-Governed
+                      </div>
+                    </div>
                   </div>
-                  <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-[#087FE5] to-[#38BDF8] text-white flex items-center justify-center flex-shrink-0 shadow-lg shadow-[#087FE5]/40 ml-3">
-                    <ShieldCheck className="w-6 h-6 text-white" />
-                  </div>
+                  <span className="text-[11px] font-bold text-[#38bdf8] bg-[#087FE5]/15 border border-[#38bdf8]/30 px-2.5 py-1 rounded-lg font-sans whitespace-nowrap">
+                    {industry.name}
+                  </span>
                 </div>
               </div>
             </motion.div>
           </div>
-        </div>
-      </section>
-
-      {/* =========================================================================
-          3. FOUR VALUE / METRIC KPI STRIP (Interactive Scroll In/Out)
-      ========================================================================= */}
-      <section className="relative z-20 -mt-8 sm:-mt-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
-          {industry.stats.map((st, idx) => (
-            <motion.div
-              key={idx}
-              initial={{ opacity: 0, y: 35, scale: 0.94 }}
-              whileInView={{ opacity: 1, y: 0, scale: 1 }}
-              viewport={{ once: false, amount: 0.25 }}
-              transition={{ duration: 0.5, delay: idx * 0.08, ease: [0.16, 1, 0.3, 1] }}
-              whileHover={{
-                y: -6,
-                scale: 1.025,
-                boxShadow: '0 20px 30px -10px rgba(8, 127, 229, 0.25)',
-                borderColor: '#087FE5'
-              }}
-              className="bg-white p-5 sm:p-6 rounded-2xl shadow-lg shadow-slate-900/5 border border-slate-200/90 transition-all duration-300 group cursor-default"
-            >
-              <span className="text-2xl sm:text-3xl font-extrabold text-[#071B49] group-hover:text-[#087FE5] transition-colors font-outfit block">
-                {st.value}
-              </span>
-              <p className="text-xs sm:text-[13px] font-bold text-slate-800 mt-1 uppercase tracking-wider font-mono">
-                {st.label}
-              </p>
-              <p className="text-[11px] sm:text-xs text-slate-500 mt-0.5 font-normal">
-                {st.sublabel}
-              </p>
-            </motion.div>
-          ))}
         </div>
       </section>
 
@@ -644,7 +621,7 @@ export const IndustryDetailPage: React.FC<IndustryDetailPageProps> = ({ industry
             </p>
           </motion.div>
 
-          <div className="grid grid-cols-1 md:grid-cols-5 gap-4 sm:gap-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 sm:gap-5">
             {industry.operationalWorkflows.map((wk, idx) => (
               <motion.div
                 key={wk.step}
@@ -710,27 +687,19 @@ export const IndustryDetailPage: React.FC<IndustryDetailPageProps> = ({ industry
           {industry.outcomes.map((out, idx) => (
             <motion.div
               key={idx}
-              initial={{ opacity: 0, y: 35, scale: 0.94 }}
-              whileInView={{ opacity: 1, y: 0, scale: 1 }}
+              initial={{ opacity: 0, y: 25 }}
+              whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: false, amount: 0.25 }}
-              transition={{ duration: 0.5, delay: idx * 0.08, ease: [0.16, 1, 0.3, 1] }}
-              whileHover={{
-                y: -8,
-                scale: 1.03,
-                boxShadow: '0 20px 35px -10px rgba(8, 127, 229, 0.25)'
-              }}
-              className="p-6 rounded-2xl bg-gradient-to-br from-blue-50/70 via-white to-slate-50 border border-blue-200/70 shadow-sm text-center space-y-3 transition-all duration-300 cursor-default"
+              transition={{ duration: 0.5, delay: idx * 0.08 }}
+              className="p-6 rounded-2xl bg-gradient-to-br from-blue-50/70 via-white to-slate-50 border border-blue-200/70 hover:border-[#087FE5] shadow-sm hover:shadow-lg text-left space-y-3 transition-all duration-300 group cursor-default"
             >
-              <div className="w-12 h-12 rounded-xl bg-[#087FE5]/10 text-[#087FE5] flex items-center justify-center mx-auto transition-transform group-hover:scale-110">
-                <TrendingUp className="w-6 h-6" />
+              <div className="w-11 h-11 rounded-xl bg-[#087FE5]/10 text-[#087FE5] flex items-center justify-center group-hover:bg-[#087FE5] group-hover:text-white transition-colors">
+                <CheckCircle2 className="w-5 h-5" />
               </div>
-              <span className="text-3xl sm:text-4xl font-extrabold text-[#071B49] font-outfit block">
-                {out.metric}
-              </span>
-              <p className="text-xs font-bold uppercase tracking-wider text-[#087FE5] font-mono">
+              <h3 className="text-sm sm:text-base font-bold text-[#071B49] font-sans leading-snug">
                 {out.label}
-              </p>
-              <p className="text-xs text-slate-600 leading-relaxed">
+              </h3>
+              <p className="text-xs sm:text-[13px] text-slate-600 leading-relaxed font-sans">
                 {out.detail}
               </p>
             </motion.div>
