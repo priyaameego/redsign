@@ -158,10 +158,31 @@ export const BlogPage: React.FC = () => {
           </div>
         </nav>
 
-        {/* Single Blog Luxury Header Banner */}
-        <section className="bg-slate-950 text-white py-16 sm:py-20 border-b border-white/10 relative overflow-hidden">
-          <div className="absolute inset-0 bg-gradient-to-r from-[#03091e]/95 via-[#041333]/90 to-[#020b1e]/60" />
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_40%,rgba(8,127,229,0.25)_0%,transparent_60%)]" />
+        {/* Single Blog Luxury Header Banner with Ken Burns Motion Background */}
+        <section className="bg-[#020b1e] text-white py-16 sm:py-20 border-b border-white/10 relative overflow-hidden">
+          <div className="absolute inset-0 overflow-hidden pointer-events-none">
+            <motion.img
+              src={selectedBlog.image || '/hero_sap_boardroom_luxury.jpg'}
+              alt={selectedBlog.title}
+              animate={{
+                scale: [1.02, 1.12],
+                x: [0, -12],
+                y: [0, -6]
+              }}
+              transition={{
+                duration: 16,
+                repeat: Infinity,
+                repeatType: 'reverse',
+                ease: [0.25, 0.1, 0.25, 1]
+              }}
+              className="w-full h-full object-cover object-center filter brightness-[0.65] contrast-[1.12]"
+              onError={(e) => {
+                (e.currentTarget as HTMLImageElement).src = '/hero_sap_boardroom_luxury.jpg';
+              }}
+            />
+          </div>
+          <div className="absolute inset-0 bg-gradient-to-r from-[#020b1e]/95 via-[#031535]/80 to-[#020b1e]/55 pointer-events-none" />
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_40%,rgba(8,127,229,0.25)_0%,transparent_60%)] pointer-events-none" />
 
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-5">
             <Link
