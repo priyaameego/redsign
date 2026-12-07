@@ -86,6 +86,25 @@ export const BlogPage: React.FC = () => {
     }
   }, [selectedBlog, id]);
 
+  const allCategories = useMemo(() => {
+    return ['All', ...Array.from(new Set(blogs.map((b) => b.category).filter(Boolean)))];
+  }, [blogs]);
+
+  const filteredBlogs = useMemo(() => {
+    return blogs.filter((b) => {
+      const matchCat =
+        selectedCategory === 'All' ||
+        b.category?.toLowerCase() === selectedCategory.toLowerCase();
+      const q = searchQuery.toLowerCase().trim();
+      const matchQuery =
+        !q ||
+        b.title?.toLowerCase().includes(q) ||
+        b.excerpt?.toLowerCase().includes(q) ||
+        b.category?.toLowerCase().includes(q);
+      return matchCat && matchQuery;
+    });
+  }, [blogs, selectedCategory, searchQuery]);
+
   // =========================================================================
   // DETAIL VIEW: Single Blog Post
   // =========================================================================
@@ -226,7 +245,7 @@ export const BlogPage: React.FC = () => {
             )}
 
             {/* Key Strategic Takeaways Box */}
-            {selectedBlog.keyTakeaways && selectedBlog.keyTakeaways.length > 0 && (
+            {Array.isArray(selectedBlog.keyTakeaways) && selectedBlog.keyTakeaways.length > 0 && (
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -252,7 +271,7 @@ export const BlogPage: React.FC = () => {
             )}
 
             {/* Tags */}
-            {selectedBlog.tags && selectedBlog.tags.length > 0 && (
+            {Array.isArray(selectedBlog.tags) && selectedBlog.tags.length > 0 && (
               <div className="pt-8 border-t border-slate-200 flex items-center gap-2 flex-wrap">
                 <span className="text-xs font-bold uppercase tracking-wider text-slate-400 font-mono">Tagged In:</span>
                 {selectedBlog.tags.map((tag: string, idx: number) => (
@@ -306,24 +325,6 @@ export const BlogPage: React.FC = () => {
   // =========================================================================
   // LISTING VIEW: Blogs & Insights Directory
   // =========================================================================
-  const allCategories = useMemo(() => {
-    return ['All', ...Array.from(new Set(blogs.map((b) => b.category).filter(Boolean)))];
-  }, [blogs]);
-
-  const filteredBlogs = useMemo(() => {
-    return blogs.filter((b) => {
-      const matchCat =
-        selectedCategory === 'All' ||
-        (b.category || '').toLowerCase() === selectedCategory.toLowerCase();
-      const matchQuery =
-        !searchQuery.trim() ||
-        b.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        b.excerpt.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        (b.tags && b.tags.some((t: string) => t.toLowerCase().includes(searchQuery.toLowerCase())));
-      return matchCat && matchQuery;
-    });
-  }, [blogs, selectedCategory, searchQuery]);
-
   const featuredBlog = blogs.length > 0 ? blogs[0] : null;
 
   return (
