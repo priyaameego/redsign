@@ -957,33 +957,38 @@ export const ConceptEnterprise: React.FC = () => {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, margin: '-40px' }}
                   transition={{ duration: 0.5, delay: idx * 0.08 }}
-                  whileHover={{ y: -8 }}
+                  whileHover={{ y: -6 }}
                   onClick={() => navigate(`/services/${svc.id}`)}
-                  className="group relative bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-2xl hover:shadow-[#087FE5]/20 transition-all duration-500 border border-slate-200/90 hover:border-[#087FE5] flex flex-col justify-between cursor-pointer"
+                  className="group relative bg-gradient-to-br from-white via-white to-[#f4f8fe] rounded-3xl overflow-hidden shadow-[0_10px_30px_-10px_rgba(7,27,73,0.10)] hover:shadow-[0_24px_50px_-12px_rgba(8,127,229,0.22)] transition-all duration-400 border border-slate-200/90 hover:border-[#087FE5]/60 flex flex-col justify-between cursor-pointer"
                 >
+                  {/* Top Luxury Gradient Accent Bar */}
+                  <div className="h-1 w-full bg-gradient-to-r from-[#063B83] via-[#087FE5] to-[#38BDF8]" />
+
                   <div>
-                    <div className="relative h-56 sm:h-60 overflow-hidden bg-slate-900">
-                      <img
-                        src={svc.image}
-                        alt={svc.title}
-                        className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-110 group-hover:rotate-[0.5deg]"
-                        onError={(e) => {
-                          const target = e.target as HTMLImageElement;
-                          target.src = '/hero_sap_consulting_2.jpg';
-                        }}
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#071B49]/80 via-transparent to-transparent opacity-60 group-hover:opacity-40 transition-opacity" />
-                      <div className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-1000 ease-in-out bg-gradient-to-r from-transparent via-white/25 to-transparent pointer-events-none" />
-                      <div className="absolute top-3.5 left-3.5 px-3 py-1 rounded-md bg-[#071B49]/90 backdrop-blur-md text-[#08B9E8] text-[10px] font-bold uppercase font-mono tracking-wider border border-[#087FE5]/40 shadow-md">
-                        {svc.badge}
-                      </div>
-                      <div className="absolute bottom-3.5 right-3.5 w-8 h-8 rounded-full bg-white/95 backdrop-blur text-[#063B83] flex items-center justify-center opacity-0 group-hover:opacity-100 group-hover:scale-100 scale-75 transition-all duration-300 shadow-md group-hover:bg-[#087FE5] group-hover:text-white">
-                        <ArrowRight className="w-4 h-4" />
+                    {/* Framed Editorial Image Showcase */}
+                    <div className="p-3 pb-0">
+                      <div className="relative h-48 sm:h-52 rounded-2xl overflow-hidden bg-slate-900 border border-slate-200/60">
+                        <img
+                          src={svc.image}
+                          alt={svc.title}
+                          className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                          onError={(e) => {
+                            const target = e.target as HTMLImageElement;
+                            target.src = '/hero_sap_consulting_2.jpg';
+                          }}
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-[#04102b]/70 via-transparent to-transparent opacity-60 group-hover:opacity-40 transition-opacity" />
+                        <div className="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#071B49]/85 backdrop-blur-md text-[#38BDF8] text-[10px] font-bold uppercase font-sans tracking-wider border border-white/15 shadow-sm">
+                          {svc.badge}
+                        </div>
+                        <div className="absolute top-3 right-3 w-7 h-7 rounded-full bg-white/90 backdrop-blur-md text-[#071B49] text-[10px] font-extrabold font-mono flex items-center justify-center shadow-sm">
+                          0{idx + 1}
+                        </div>
                       </div>
                     </div>
 
-                    <div className="p-7 space-y-3">
-                      <h3 className="text-xl font-bold text-[#071B49] group-hover:text-[#087FE5] transition-colors font-heading leading-snug">
+                    <div className="p-6 pt-5 space-y-2.5">
+                      <h3 className="text-lg sm:text-xl font-extrabold text-[#071B49] group-hover:text-[#087FE5] transition-colors font-sans leading-snug">
                         <Link
                           to={`/services/${svc.id}`}
                           onClick={(e) => e.stopPropagation()}
@@ -992,26 +997,26 @@ export const ConceptEnterprise: React.FC = () => {
                           {svc.title}
                         </Link>
                       </h3>
-                      <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
+                      <p className="text-xs sm:text-[13px] text-slate-600 leading-relaxed font-sans line-clamp-3">
                         {svc.desc}
                       </p>
                     </div>
                   </div>
 
-                  <div className="px-7 pb-6 pt-0">
-                    <div className="pt-4 border-t border-slate-100 flex items-center justify-between text-xs">
+                  <div className="px-6 pb-6 pt-0">
+                    <div className="pt-4 border-t border-slate-200/70 flex items-center justify-between text-xs">
                       <Link
                         to={`/services/${svc.id}`}
                         onClick={(e) => e.stopPropagation()}
-                        className="font-bold text-[#087FE5] group-hover:text-[#063B83] flex items-center gap-1.5 transition-colors cursor-pointer"
+                        className="px-3.5 py-1.5 rounded-lg bg-blue-50/90 group-hover:bg-[#087FE5] text-[#087FE5] group-hover:text-white font-bold flex items-center gap-1.5 transition-all duration-300 cursor-pointer"
                       >
                         <span>Explore Scope</span>
-                        <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1.5 transition-transform duration-300" />
+                        <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform duration-300" />
                       </Link>
                       <Link
                         to={`/services/${svc.id}`}
                         onClick={(e) => e.stopPropagation()}
-                        className="text-slate-400 group-hover:text-[#071B49] font-semibold transition-colors cursor-pointer"
+                        className="text-slate-500 group-hover:text-[#071B49] font-semibold transition-colors cursor-pointer"
                       >
                         <span>Enquire Now →</span>
                       </Link>
