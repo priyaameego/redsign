@@ -905,49 +905,49 @@ export const ConceptEnterprise: React.FC = () => {
                   id: 'sap-rollout',
                   title: 'SAP Rollout',
                   desc: 'Scale your standardized corporate SAP blueprint to new business units, international subsidiaries, and operating facilities with disciplined cutover governance.',
-                  image: '/saprollout.webp',
+                  image: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1000&q=85',
                   badge: 'SAP SERVICES'
                 },
                 {
                   id: 'sap-ams',
                   title: 'SAP AMS (Application Management Services)',
                   desc: 'Dependable L1-L3 SLA-governed support, 24/7 proactive monitoring, incident management, and continuous ERP performance tuning.',
-                  image: '/sap ams2.jpg',
+                  image: 'https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&w=1000&q=85',
                   badge: 'SAP SERVICES'
                 },
                 {
                   id: 'rise-with-sap',
                   title: 'Rise with SAP',
                   desc: 'Comprehensive business transformation as a service guiding your journey to SAP S/4HANA Cloud with minimal risk and guaranteed ROI.',
-                  image: '/saprise.jpg',
+                  image: 'https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1000&q=85',
                   badge: 'SAP SERVICES'
                 },
                 {
                   id: 'sap-migration',
                   title: 'SAP Migration',
                   desc: 'Safe, predictable migration from SAP ECC to S/4HANA via Brownfield, Greenfield, or Selective Data Transition pathways.',
-                  image: '/sap migration.jpg',
+                  image: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1000&q=85',
                   badge: 'SAP SERVICES'
                 },
                 {
                   id: 'sap-integration-btp',
                   title: 'SAP Integration & BTP',
                   desc: 'Seamlessly bridge SAP with third-party software, cloud platforms, e-commerce stores, logistics APIs, and SAP BTP extensions.',
-                  image: '/sap btm.webp',
+                  image: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1000&q=85',
                   badge: 'SAP SERVICES'
                 },
                 {
                   id: 'sap-analytics',
                   title: 'SAP Analytics',
                   desc: 'Real-time corporate dashboards, predictive financial modeling, and unified data intelligence with SAP Analytics Cloud (SAC) and Datasphere.',
-                  image: '/sap anyatics.jpg',
+                  image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1000&q=85',
                   badge: 'SAP SERVICES'
                 },
                 {
                   id: 'sap-ai-automation',
                   title: 'SAP AI & Automation',
                   desc: 'Infuse artificial intelligence, machine learning, and automated statutory compliance into core enterprise ERP workflows.',
-                  image: '/automation.jpg',
+                  image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1000&q=85',
                   badge: 'SAP SERVICES'
                 }
               ].map((svc, idx) => (
