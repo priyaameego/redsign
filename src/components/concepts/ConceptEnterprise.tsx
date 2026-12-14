@@ -24,6 +24,10 @@ import {
   ThumbsUp,
   BarChart3,
   Globe,
+  Globe2,
+  Headphones,
+  CloudCog,
+  Database,
   User,
   Tag,
   Zap,
@@ -898,130 +902,63 @@ export const ConceptEnterprise: React.FC = () => {
               </div>
             </div>
 
-            {/* 7 Client-Requested SAP Services Matching Header Dropdown Exactly */}
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {/* 7 Client-Requested SAP Services (Clean Icon Cards with Dark-Navy Hover) */}
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-7 gap-4 sm:gap-5">
               {[
                 {
                   id: 'sap-rollout',
                   title: 'SAP Rollout',
-                  desc: 'Scale your standardized corporate SAP blueprint to new business units, international subsidiaries, and operating facilities with disciplined cutover governance.',
-                  image: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1000&q=85',
-                  badge: 'SAP SERVICES'
+                  icon: <Globe2 className="w-10 h-10 stroke-[1.5]" />
                 },
                 {
                   id: 'sap-ams',
-                  title: 'SAP AMS (Application Management Services)',
-                  desc: 'Dependable L1-L3 SLA-governed support, 24/7 proactive monitoring, incident management, and continuous ERP performance tuning.',
-                  image: 'https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&w=1000&q=85',
-                  badge: 'SAP SERVICES'
+                  title: 'SAP AMS',
+                  icon: <Headphones className="w-10 h-10 stroke-[1.5]" />
                 },
                 {
                   id: 'rise-with-sap',
                   title: 'Rise with SAP',
-                  desc: 'Comprehensive business transformation as a service guiding your journey to SAP S/4HANA Cloud with minimal risk and guaranteed ROI.',
-                  image: 'https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1000&q=85',
-                  badge: 'SAP SERVICES'
+                  icon: <CloudCog className="w-10 h-10 stroke-[1.5]" />
                 },
                 {
                   id: 'sap-migration',
                   title: 'SAP Migration',
-                  desc: 'Safe, predictable migration from SAP ECC to S/4HANA via Brownfield, Greenfield, or Selective Data Transition pathways.',
-                  image: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1000&q=85',
-                  badge: 'SAP SERVICES'
+                  icon: <Database className="w-10 h-10 stroke-[1.5]" />
                 },
                 {
                   id: 'sap-integration-btp',
                   title: 'SAP Integration & BTP',
-                  desc: 'Seamlessly bridge SAP with third-party software, cloud platforms, e-commerce stores, logistics APIs, and SAP BTP extensions.',
-                  image: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1000&q=85',
-                  badge: 'SAP SERVICES'
+                  icon: <Layers className="w-10 h-10 stroke-[1.5]" />
                 },
                 {
                   id: 'sap-analytics',
                   title: 'SAP Analytics',
-                  desc: 'Real-time corporate dashboards, predictive financial modeling, and unified data intelligence with SAP Analytics Cloud (SAC) and Datasphere.',
-                  image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1000&q=85',
-                  badge: 'SAP SERVICES'
+                  icon: <BarChart3 className="w-10 h-10 stroke-[1.5]" />
                 },
                 {
                   id: 'sap-ai-automation',
                   title: 'SAP AI & Automation',
-                  desc: 'Infuse artificial intelligence, machine learning, and automated statutory compliance into core enterprise ERP workflows.',
-                  image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1000&q=85',
-                  badge: 'SAP SERVICES'
+                  icon: <Cpu className="w-10 h-10 stroke-[1.5]" />
                 }
               ].map((svc, idx) => (
                 <motion.div
                   key={svc.id}
-                  initial={{ opacity: 0, y: 35 }}
+                  initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, margin: '-40px' }}
-                  transition={{ duration: 0.5, delay: idx * 0.08 }}
-                  whileHover={{ y: -6 }}
+                  transition={{ duration: 0.4, delay: idx * 0.05 }}
                   onClick={() => navigate(`/services/${svc.id}`)}
-                  className="group relative bg-gradient-to-br from-white via-white to-[#f4f8fe] rounded-3xl overflow-hidden shadow-[0_10px_30px_-10px_rgba(7,27,73,0.10)] hover:shadow-[0_24px_50px_-12px_rgba(8,127,229,0.22)] transition-all duration-400 border border-slate-200/90 hover:border-[#087FE5]/60 flex flex-col justify-between cursor-pointer"
+                  className="group relative bg-white rounded-xl p-6 sm:p-7 min-h-[180px] shadow-[0_6px_24px_-6px_rgba(7,27,73,0.08)] hover:shadow-[0_20px_40px_-10px_rgba(7,27,73,0.35)] active:shadow-[0_20px_40px_-10px_rgba(7,27,73,0.35)] border border-slate-200/80 hover:border-[#087FE5] active:border-[#087FE5] transition-all duration-300 flex flex-col items-center justify-center text-center gap-4 cursor-pointer overflow-hidden"
                 >
-                  {/* Top Luxury Gradient Accent Bar */}
-                  <div className="h-1 w-full bg-gradient-to-r from-[#063B83] via-[#087FE5] to-[#38BDF8]" />
-
-                  <div>
-                    {/* Framed Editorial Image Showcase */}
-                    <div className="p-3 pb-0">
-                      <div className="relative h-48 sm:h-52 rounded-2xl overflow-hidden bg-slate-900 border border-slate-200/60">
-                        <img
-                          src={svc.image}
-                          alt={svc.title}
-                          className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                          onError={(e) => {
-                            const target = e.target as HTMLImageElement;
-                            target.src = '/hero_sap_consulting_2.jpg';
-                          }}
-                        />
-                        <div className="absolute inset-0 bg-gradient-to-t from-[#04102b]/70 via-transparent to-transparent opacity-60 group-hover:opacity-40 transition-opacity" />
-                        <div className="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#071B49]/85 backdrop-blur-md text-[#38BDF8] text-[10px] font-bold uppercase font-sans tracking-wider border border-white/15 shadow-sm">
-                          {svc.badge}
-                        </div>
-                        <div className="absolute top-3 right-3 w-7 h-7 rounded-full bg-white/90 backdrop-blur-md text-[#071B49] text-[10px] font-extrabold font-mono flex items-center justify-center shadow-sm">
-                          0{idx + 1}
-                        </div>
-                      </div>
-                    </div>
-
-                    <div className="p-6 pt-5 space-y-2.5">
-                      <h3 className="text-lg sm:text-xl font-extrabold text-[#071B49] group-hover:text-[#087FE5] transition-colors font-sans leading-snug">
-                        <Link
-                          to={`/services/${svc.id}`}
-                          onClick={(e) => e.stopPropagation()}
-                          className="hover:text-[#087FE5] transition-colors"
-                        >
-                          {svc.title}
-                        </Link>
-                      </h3>
-                      <p className="text-xs sm:text-[13px] text-slate-600 leading-relaxed font-sans line-clamp-3">
-                        {svc.desc}
-                      </p>
-                    </div>
+                  {/* Bottom-to-Top Dark-Navy Slide-Up Hover/Tap Fill (Mawai Style) */}
+                  <div className="absolute inset-0 bg-[#071B49] translate-y-full group-hover:translate-y-0 group-active:translate-y-0 transition-transform duration-300 ease-out pointer-events-none" />
+                  <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,rgba(56,189,248,0.18),transparent_70%)] opacity-0 group-hover:opacity-100 group-active:opacity-100 transition-opacity duration-300 pointer-events-none" />
+                  <div className="text-[#087FE5] group-hover:text-[#38BDF8] group-active:text-[#38BDF8] group-hover:scale-110 group-active:scale-110 transition-all duration-300 relative z-10">
+                    {svc.icon}
                   </div>
-
-                  <div className="px-6 pb-6 pt-0">
-                    <div className="pt-4 border-t border-slate-200/70 flex items-center justify-between text-xs">
-                      <Link
-                        to={`/services/${svc.id}`}
-                        onClick={(e) => e.stopPropagation()}
-                        className="px-3.5 py-1.5 rounded-lg bg-blue-50/90 group-hover:bg-[#087FE5] text-[#087FE5] group-hover:text-white font-bold flex items-center gap-1.5 transition-all duration-300 cursor-pointer"
-                      >
-                        <span>Explore Scope</span>
-                        <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform duration-300" />
-                      </Link>
-                      <Link
-                        to={`/services/${svc.id}`}
-                        onClick={(e) => e.stopPropagation()}
-                        className="text-slate-500 group-hover:text-[#071B49] font-semibold transition-colors cursor-pointer"
-                      >
-                        <span>Enquire Now →</span>
-                      </Link>
-                    </div>
-                  </div>
+                  <h3 className="text-sm sm:text-[15px] font-bold text-[#071B49] group-hover:text-white group-active:text-white transition-colors duration-300 font-sans leading-snug relative z-10">
+                    {svc.title}
+                  </h3>
                 </motion.div>
               ))}
             </div>
