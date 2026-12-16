@@ -14,6 +14,7 @@ import {
   Users2
 } from 'lucide-react';
 import { TRAINING_MODULES, COMPANY_INFO } from '../data/siteData';
+import { useSEO } from '../utils/seo';
 
 const codeToSlug: Record<string, string> = {
   'SAP-SD': 'sap-sd',
@@ -35,6 +36,11 @@ const codeToSlug: Record<string, string> = {
 };
 
 export const TrainingPage: React.FC = () => {
+  useSEO({
+    title: 'SAP Training Programs | 15 Functional & Technical Tracks',
+    description: 'Master SAP S/4HANA with 15 hands-on functional and technical training tracks including SD, MM, FICO, HCM, CCM, EWM, ABAP, and CPI.',
+    canonicalPath: '/training'
+  });
   const { category, id } = useParams<{ category?: string; id?: string }>();
   const [activeTab, setActiveTab] = useState<'all' | 'functional' | 'technical'>('all');
   const [jumbleKey, setJumbleKey] = useState(0);

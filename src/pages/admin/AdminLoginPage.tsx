@@ -2,8 +2,15 @@ import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { Lock, User, ArrowRight, ShieldCheck, AlertCircle, Eye, EyeOff, Sparkles } from 'lucide-react';
 import { apiFetch, setStoredSession } from '../../admin/api';
+import { useSEO } from '../../utils/seo';
 
 export const AdminLoginPage: React.FC = () => {
+  useSEO({
+    title: 'Admin Login | ZisanTech Solutions',
+    description: 'ZisanTech Solutions administrator portal login.',
+    canonicalPath: '/admin/login',
+    robots: 'noindex, nofollow'
+  });
   const navigate = useNavigate();
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');

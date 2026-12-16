@@ -25,13 +25,18 @@ import {
   Globe2
 } from 'lucide-react';
 import { COMPANY_INFO } from '../data/siteData';
+import { useSEO } from '../utils/seo';
 
 export const WhyChooseUsPage: React.FC = () => {
+  useSEO({
+    title: 'Why Choose ZisanTech | Clean-Core SAP & SLA Excellence',
+    description: 'Discover why enterprises trust ZisanTech for clean-core SAP S/4HANA architecture, statutory GST automation, and 24/7 SLA hypercare.',
+    canonicalPath: '/why-choose-us'
+  });
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(null);
 
   useEffect(() => {
     window.scrollTo(0, 0);
-    document.title = 'Why Choose ZisanTech | Enterprise SAP Advisory & Digital Cloud Excellence';
   }, []);
 
   // Framer Motion Scroll Hooks for Interactive Up/Down Animation

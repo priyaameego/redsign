@@ -20,6 +20,7 @@ import {
   Building2
 } from 'lucide-react';
 import { BLOGS, BlogItem } from '../data/siteData';
+import { useSEO, SITE_URL } from '../utils/seo';
 
 export const BlogPage: React.FC = () => {
   const { id } = useParams<{ id?: string }>();
@@ -76,14 +77,43 @@ export const BlogPage: React.FC = () => {
     );
   }, [id, blogs]);
 
-  // Dynamic Document Title
+  useSEO({
+    title: selectedBlog
+      ? `${selectedBlog.title} | ZisanTech Insights`
+      : 'Blogs & Insights | Enterprise SAP & IT | ZisanTech',
+    description: selectedBlog
+      ? (selectedBlog.excerpt || selectedBlog.title).slice(0, 155)
+      : 'Read enterprise SAP S/4HANA strategy, cloud integration, and digital transformation insights from ZisanTech Solutions.',
+    canonicalPath: selectedBlog ? `/blog/${selectedBlog.id}` : '/blog',
+    ogType: selectedBlog ? 'article' : 'website',
+    ogImage: selectedBlog?.image,
+    jsonLd: selectedBlog
+      ? [
+          {
+            '@context': 'https://schema.org',
+            '@type': 'BlogPosting',
+            headline: selectedBlog.title,
+            description: selectedBlog.excerpt || selectedBlog.title,
+            author: { '@type': 'Organization', name: selectedBlog.author || 'ZisanTech Enterprise Team' },
+            publisher: { '@type': 'Organization', name: 'ZisanTech Solutions', url: SITE_URL },
+            mainEntityOfPage: `${SITE_URL}/blog/${selectedBlog.id}`
+          },
+          {
+            '@context': 'https://schema.org',
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
+              { '@type': 'ListItem', position: 2, name: 'Blogs & Insights', item: `${SITE_URL}/blog` },
+              { '@type': 'ListItem', position: 3, name: selectedBlog.title, item: `${SITE_URL}/blog/${selectedBlog.id}` }
+            ]
+          }
+        ]
+      : undefined
+  });
+
+  // Scroll to top on blog change
   useEffect(() => {
     window.scrollTo(0, 0);
-    if (selectedBlog) {
-      document.title = `${selectedBlog.title} | ZisanTech Enterprise Insights`;
-    } else {
-      document.title = 'Blogs & Insights | Enterprise SAP & Digital Architecture | ZisanTech';
-    }
   }, [selectedBlog, id]);
 
   const allCategories = useMemo(() => {

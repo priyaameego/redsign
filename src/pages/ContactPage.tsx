@@ -22,6 +22,7 @@ import {
   Building
 } from 'lucide-react';
 import { COMPANY_INFO, SERVICES } from '../data/siteData';
+import { useSEO } from '../utils/seo';
 
 interface FormState {
   fullName: string;
@@ -42,6 +43,11 @@ interface FormErrors {
 }
 
 export const ContactPage: React.FC = () => {
+  useSEO({
+    title: 'Contact ZisanTech | Schedule SAP Consultation',
+    description: 'Connect with ZisanTech SAP architects for S/4HANA migrations, 24/7 AMS support, BTP integrations, and corporate SAP training.',
+    canonicalPath: '/contact'
+  });
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const serviceParam = searchParams.get('service');

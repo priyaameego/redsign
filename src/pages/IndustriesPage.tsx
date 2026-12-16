@@ -19,9 +19,16 @@ import {
 } from 'lucide-react';
 import { DETAILED_INDUSTRIES } from '../data/industryDetails/detailedIndustries';
 import { IndustryDetailPage } from './IndustryDetailPage';
+import { useSEO } from '../utils/seo';
 
 export const IndustriesPage: React.FC = () => {
   const { industryId } = useParams<{ industryId?: string }>();
+
+  useSEO({
+    title: 'Industries We Serve | Enterprise SAP Solutions',
+    description: 'Explore ZisanTech SAP S/4HANA solutions for Manufacturing, Retail & Textile, Oil & Gas, Agro Chemical, Steel, and Pharma.',
+    canonicalPath: '/industries'
+  });
 
   // If a sub-path is accessed via /industries/:industryId, delegate to IndustryDetailPage
   if (industryId) {

@@ -16,8 +16,15 @@ import {
 import { clearStoredSession, getStoredUser, apiFetch } from '../../admin/api';
 import { BlogManager } from './BlogManager';
 import { GalleryManager } from './GalleryManager';
+import { useSEO } from '../../utils/seo';
 
 export const AdminDashboard: React.FC = () => {
+  useSEO({
+    title: 'Admin Dashboard | ZisanTech Solutions',
+    description: 'ZisanTech Solutions internal content management dashboard.',
+    canonicalPath: '/admin',
+    robots: 'noindex, nofollow'
+  });
   const navigate = useNavigate();
   const user = getStoredUser();
   const [activeTab, setActiveTab] = useState<'blogs' | 'gallery'>('blogs');

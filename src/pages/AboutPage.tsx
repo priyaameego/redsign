@@ -29,8 +29,14 @@ import {
   Briefcase
 } from 'lucide-react';
 import { COMPANY_INFO } from '../data/siteData';
+import { useSEO } from '../utils/seo';
 
 export const AboutPage: React.FC = () => {
+  useSEO({
+    title: 'About ZisanTech Solutions | Enterprise SAP Practice',
+    description: 'Learn about ZisanTech Solutions, our clean-core SAP S/4HANA consulting practice, industry verticals, and practical workforce training.',
+    canonicalPath: '/about'
+  });
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(null);
 
   useEffect(() => {

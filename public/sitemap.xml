@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <!-- Core Public Pages -->
+  <url><loc>https://www.zisantech.com/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://www.zisantech.com/about</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.zisantech.com/why-choose-us</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.zisantech.com/contact</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.zisantech.com/career</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.zisantech.com/gallery</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://www.zisantech.com/payment</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+
+  <!-- Services Directory & 13 Service Pages -->
+  <url><loc>https://www.zisantech.com/services</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://www.zisantech.com/services/sap-rollout</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.zisantech.com/services/sap-ams</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.zisantech.com/services/rise-with-sap</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.zisantech.com/services/sap-migration</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.zisantech.com/services/sap-integration-btp</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.zisantech.com/services/sap-analytics</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.zisantech.com/services/sap-ai-automation</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.zisantech.com/services/crm-solutions</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.zisantech.com/services/erp-solutions</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.zisantech.com/services/ecommerce-development</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.zisantech.com/services/hrms-solution</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.zisantech.com/services/digital-marketing</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.zisantech.com/services/app-web-development</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+
+  <!-- SAP Training Directory & 15 Training Tracks -->
+  <url><loc>https://www.zisantech.com/training</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://www.zisantech.com/training/sap-sd</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.zisantech.com/training/sap-mm</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.zisantech.com/training/sap-pp</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.zisantech.com/training/sap-qm</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.zisantech.com/training/sap-fico</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.zisantech.com/training/sap-hcm</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.zisantech.com/training/sap-ccm</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.zisantech.com/training/sap-tm</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.zisantech.com/training/sap-ewm</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.zisantech.com/training/sap-ariba</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.zisantech.com/training/sap-abap</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.zisantech.com/training/sap-basis</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.zisantech.com/training/sap-pi-po</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.zisantech.com/training/sap-cpi</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.zisantech.com/training/sap-cids</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+
+  <!-- Industries Directory & 6 Vertical Pages -->
+  <url><loc>https://www.zisantech.com/industries</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.zisantech.com/industries/manufacturing</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.zisantech.com/industries/retail-textile</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.zisantech.com/industries/oil-gas</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.zisantech.com/industries/agro-chemical</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.zisantech.com/industries/steel-metallurgy</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.zisantech.com/industries/pharma-life-sciences</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+
+  <!-- Blogs & Insights -->
+  <url><loc>https://www.zisantech.com/blog</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.zisantech.com/blog/1</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.zisantech.com/blog/2</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.zisantech.com/blog/3</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.zisantech.com/blog/4</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.zisantech.com/blog/5</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.zisantech.com/blog/6</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.zisantech.com/blog/7</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+</urlset>

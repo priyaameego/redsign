@@ -39,6 +39,7 @@ import {
   Star
 } from 'lucide-react';
 import { COMPANY_INFO } from '../data/siteData';
+import { useSEO, SITE_URL } from '../utils/seo';
 import {
   getTrainingBySlug,
   getTrainingById,
@@ -136,6 +137,39 @@ export const TrainingDetailPage: React.FC = () => {
       moduleData = getTrainingBySlug(id);
     }
   }
+
+  useSEO({
+    title: moduleData ? `${moduleData.title} | ZisanTech Academy` : 'SAP Training Track | ZisanTech',
+    description: moduleData
+      ? moduleData.heroTagline.slice(0, 155)
+      : 'Explore ZisanTech SAP S/4HANA functional and technical training tracks.',
+    canonicalPath: moduleData ? `/training/${moduleData.slug}` : '/training',
+    ogImage: moduleData?.heroImage,
+    jsonLd: moduleData
+      ? [
+          {
+            '@context': 'https://schema.org',
+            '@type': 'Course',
+            name: moduleData.fullName,
+            description: moduleData.heroTagline,
+            provider: {
+              '@type': 'Organization',
+              name: 'ZisanTech Solutions',
+              url: SITE_URL
+            }
+          },
+          {
+            '@context': 'https://schema.org',
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
+              { '@type': 'ListItem', position: 2, name: 'SAP Training', item: `${SITE_URL}/training` },
+              { '@type': 'ListItem', position: 3, name: moduleData.title, item: `${SITE_URL}/training/${moduleData.slug}` }
+            ]
+          }
+        ]
+      : undefined
+  });
 
   // Scroll to top on module change
   useEffect(() => {

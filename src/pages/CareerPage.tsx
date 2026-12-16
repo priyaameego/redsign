@@ -11,8 +11,14 @@ import {
   CheckCircle2
 } from 'lucide-react';
 import { COMPANY_INFO } from '../data/siteData';
+import { useSEO } from '../utils/seo';
 
 export const CareerPage: React.FC = () => {
+  useSEO({
+    title: 'Careers at ZisanTech | SAP & Cloud Consulting Jobs',
+    description: 'Explore SAP S/4HANA, FICO, CPI, SD/MM, and ABAP consulting career opportunities at ZisanTech Solutions.',
+    canonicalPath: '/career'
+  });
   const openings = [
     {
       title: 'Senior SAP S/4HANA FICO Consultant',

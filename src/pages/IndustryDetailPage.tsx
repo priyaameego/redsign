@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useParams, useNavigate } from 'react-router-dom';
+import { useSEO, SITE_URL } from '../utils/seo';
 import { motion, AnimatePresence, useScroll, useTransform, useSpring } from 'framer-motion';
 import {
   Factory,
@@ -42,7 +43,6 @@ export const IndustryDetailPage: React.FC<IndustryDetailPageProps> = ({ industry
   const navigate = useNavigate();
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(null);
 
-  // Normalize slug resolution
   const targetSlug = (industrySlugOverride || industryId || 'manufacturing').toLowerCase().trim();
 
   // Find matching industry data
@@ -59,10 +59,25 @@ export const IndustryDetailPage: React.FC<IndustryDetailPageProps> = ({ industry
     return found || DETAILED_INDUSTRIES.manufacturing;
   }, [targetSlug]);
 
-  // Update dynamic document title & scroll to top
+  useSEO({
+    title: `${industry.name} SAP Solutions | ZisanTech`,
+    description: industry.heroDescription.slice(0, 155),
+    canonicalPath: `/industries/${industry.slug}`,
+    ogImage: industry.primaryImage,
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
+        { '@type': 'ListItem', position: 2, name: 'Industries', item: `${SITE_URL}/industries` },
+        { '@type': 'ListItem', position: 3, name: industry.name, item: `${SITE_URL}/industries/${industry.slug}` }
+      ]
+    }
+  });
+
+  // Scroll to top on industry change
   useEffect(() => {
     window.scrollTo(0, 0);
-    document.title = `${industry.name} Industry Solutions & SAP Architecture | ZisanTech`;
   }, [industry]);
 
   // Framer Motion Scroll Hooks for Interactive Up/Down Animation
