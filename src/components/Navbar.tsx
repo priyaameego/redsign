@@ -256,7 +256,7 @@ export const Navbar: React.FC = () => {
           aria-label="ZisanTech Home"
         >
           <img
-            src="/zisantech_official_logo.png"
+            src="/zisantech_enterprise_logo.jpg"
             alt="ZisanTech - INNOVATE • DEVELOP • GROW"
             className="h-10 sm:h-12 w-auto object-contain"
             onError={(e) => {

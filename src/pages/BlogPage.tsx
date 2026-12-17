@@ -21,13 +21,37 @@ import {
 } from 'lucide-react';
 import { BLOGS, BlogItem } from '../data/siteData';
 import { useSEO, SITE_URL } from '../utils/seo';
+import { useQuery } from '@tanstack/react-query';
 
 export const BlogPage: React.FC = () => {
   const { id } = useParams<{ id?: string }>();
   const navigate = useNavigate();
-  const [blogs, setBlogs] = useState<any[]>(BLOGS);
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
+
+  const { data: blogs = BLOGS } = useQuery<any[]>({
+    queryKey: ['blogs'],
+    queryFn: async () => {
+      const res = await fetch('/api/blogs');
+      const data = await res.json();
+      if (data.blogs && Array.isArray(data.blogs) && data.blogs.length > 0) {
+        return data.blogs.map((b: any) => ({
+          ...b,
+          image: b.featuredImage || b.image || '/blog/1.jpeg',
+          content: Array.isArray(b.content)
+            ? b.content
+            : typeof b.content === 'string'
+              ? b.content.split('\n\n').filter(Boolean)
+              : [String(b.content || '')],
+          keyTakeaways: Array.isArray(b.keyTakeaways) ? b.keyTakeaways : [],
+          tags: Array.isArray(b.tags) ? b.tags : [],
+          url: b.url || `/blog/${b.slug || b.id}`
+        }));
+      }
+      return BLOGS;
+    },
+    initialData: BLOGS
+  });
 
   // Framer Motion Scroll Hooks for Interactive Up/Down Animation
   const { scrollY, scrollYProgress } = useScroll();
@@ -41,31 +65,6 @@ export const BlogPage: React.FC = () => {
   const heroImageScale = useTransform(scrollY, [0, 600], [1, 1.15]);
   const heroTextY = useTransform(scrollY, [0, 500], [0, 45]);
   const heroOpacity = useTransform(scrollY, [0, 500], [1, 0.5]);
-
-  useEffect(() => {
-    fetch('/api/blogs')
-      .then((res) => res.json())
-      .then((data) => {
-        if (data.blogs && Array.isArray(data.blogs) && data.blogs.length > 0) {
-          const formatted = data.blogs.map((b: any) => ({
-            ...b,
-            image: b.featuredImage || b.image || '/blog/1.jpeg',
-            content: Array.isArray(b.content)
-              ? b.content
-              : typeof b.content === 'string'
-              ? b.content.split('\n\n').filter(Boolean)
-              : [String(b.content || '')],
-            keyTakeaways: Array.isArray(b.keyTakeaways) ? b.keyTakeaways : [],
-            tags: Array.isArray(b.tags) ? b.tags : [],
-            url: b.url || `/blog/${b.slug || b.id}`
-          }));
-          setBlogs(formatted);
-        }
-      })
-      .catch(() => {
-        // Fallback to static BLOGS
-      });
-  }, []);
 
   const selectedBlog = useMemo(() => {
     if (!id) return null;
@@ -89,25 +88,25 @@ export const BlogPage: React.FC = () => {
     ogImage: selectedBlog?.image,
     jsonLd: selectedBlog
       ? [
-          {
-            '@context': 'https://schema.org',
-            '@type': 'BlogPosting',
-            headline: selectedBlog.title,
-            description: selectedBlog.excerpt || selectedBlog.title,
-            author: { '@type': 'Organization', name: selectedBlog.author || 'ZisanTech Enterprise Team' },
-            publisher: { '@type': 'Organization', name: 'ZisanTech Solutions', url: SITE_URL },
-            mainEntityOfPage: `${SITE_URL}/blog/${selectedBlog.id}`
-          },
-          {
-            '@context': 'https://schema.org',
-            '@type': 'BreadcrumbList',
-            itemListElement: [
-              { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
-              { '@type': 'ListItem', position: 2, name: 'Blogs & Insights', item: `${SITE_URL}/blog` },
-              { '@type': 'ListItem', position: 3, name: selectedBlog.title, item: `${SITE_URL}/blog/${selectedBlog.id}` }
-            ]
-          }
-        ]
+        {
+          '@context': 'https://schema.org',
+          '@type': 'BlogPosting',
+          headline: selectedBlog.title,
+          description: selectedBlog.excerpt || selectedBlog.title,
+          author: { '@type': 'Organization', name: selectedBlog.author || 'ZisanTech Enterprise Team' },
+          publisher: { '@type': 'Organization', name: 'ZisanTech Solutions', url: SITE_URL },
+          mainEntityOfPage: `${SITE_URL}/blog/${selectedBlog.id}`
+        },
+        {
+          '@context': 'https://schema.org',
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
+            { '@type': 'ListItem', position: 2, name: 'Blogs & Insights', item: `${SITE_URL}/blog` },
+            { '@type': 'ListItem', position: 3, name: selectedBlog.title, item: `${SITE_URL}/blog/${selectedBlog.id}` }
+          ]
+        }
+      ]
       : undefined
   });
 
@@ -495,11 +494,10 @@ export const BlogPage: React.FC = () => {
               <button
                 key={cat}
                 onClick={() => setSelectedCategory(cat)}
-                className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all whitespace-nowrap cursor-pointer font-mono ${
-                  selectedCategory === cat
+                className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all whitespace-nowrap cursor-pointer font-mono ${selectedCategory === cat
                     ? 'bg-gradient-to-r from-[#063B83] to-[#087FE5] text-white shadow-md'
                     : 'bg-slate-100 hover:bg-slate-200 text-slate-700'
-                }`}
+                  }`}
               >
                 {cat}
               </button>
