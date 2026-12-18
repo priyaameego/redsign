@@ -71,7 +71,7 @@ export const AdminDashboard: React.FC = () => {
             <Link to="/" className="flex items-center gap-2 group cursor-pointer" title="Return to ZisanTech Home">
               <div className="bg-white px-3 py-1 rounded-lg shadow-sm border border-white/20 flex items-center transition-transform group-hover:scale-105">
                 <img
-                  src="/zisantech_enterprise_logo.jpg"
+                  src="/zisantech_enterprise_logo.png"
                   alt="ZisanTech"
                   className="h-7 sm:h-8 w-auto object-contain"
                   onError={(e) => {

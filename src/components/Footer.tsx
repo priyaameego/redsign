@@ -230,7 +230,7 @@ export const Footer: React.FC = () => {
                 className="inline-block bg-white px-3.5 py-2 rounded-lg shadow-sm hover:opacity-95 transition-all cursor-pointer footer-logo-btn !transform-none !shadow-none"
               >
                 <img
-                  src="/zisantech_enterprise_logo.jpg"
+                  src="/zisantech_enterprise_logo.png"
                   alt="ZisanTech Solutions"
                   className="h-10 sm:h-11 w-auto object-contain"
                   onError={(e) => {

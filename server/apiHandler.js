@@ -1,6 +1,14 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { Resend } from 'resend';
+
+// Load server-side .env securely (Node 20.12+/24 built-in)
+try {
+  process.loadEnvFile?.(path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../.env'));
+} catch {
+  // .env is optional in production where platform env vars are injected
+}
 import { db, initDatabase } from './db.js';
 import {
   verifyPassword,
@@ -707,7 +715,7 @@ export async function handleApiRequest(req, res) {
     }
 
     // =========================================================================
-    // 5. CONTACT FORM EMAIL DISPATCH ROUTE
+    // 5. CONTACT FORM EMAIL DISPATCH ROUTE (Resend SDK)
     // =========================================================================
     if (pathname === '/api/contact' && method === 'POST') {
       const body = await parseJson(req);
@@ -717,43 +725,47 @@ export async function handleApiRequest(req, res) {
         return sendJson(res, 400, { error: 'Full name, work email, and message are required.' });
       }
 
+      // Basic duplicate/spam prevention (30s cooldown per email)
+      const now = Date.now();
+      globalThis.__contactCooldown = globalThis.__contactCooldown || new Map();
+      const lastSent = globalThis.__contactCooldown.get(workEmail.toLowerCase().trim()) || 0;
+      if (now - lastSent < 30000) {
+        return sendJson(res, 429, { error: 'Please wait a moment before submitting another inquiry.' });
+      }
+      globalThis.__contactCooldown.set(workEmail.toLowerCase().trim(), now);
+
       const referenceId = 'ZT-REQ-' + Math.floor(100000 + Math.random() * 900000);
-      const recipientEmail = process.env.CONTACT_RECIPIENT_EMAIL || 'info.zisantech@gmail.com';
+      const recipientEmail = process.env.RECIPIENT_EMAIL || 'priya.ameego@gmail.com';
+      const fromEmail = process.env.FROM_EMAIL || process.env.EMAIL_FROM || 'onboarding@resend.dev';
       let emailDispatched = false;
 
       if (process.env.RESEND_API_KEY) {
-        const emailRes = await fetch('https://api.resend.com/emails', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            Authorization: `Bearer ${process.env.RESEND_API_KEY}`
-          },
-          body: JSON.stringify({
-            from: process.env.EMAIL_FROM || 'ZisanTech Inquiry <onboarding@resend.dev>',
-            to: [recipientEmail],
-            reply_to: workEmail,
-            subject: `[${referenceId}] New Enterprise Inquiry from ${fullName}`,
-            text: [
-              `Reference ID: ${referenceId}`,
-              `Name: ${fullName}`,
-              `Work Email: ${workEmail}`,
-              `Phone: ${phoneNumber || 'N/A'}`,
-              `Company: ${companyName || 'N/A'}`,
-              `Service Interest: ${serviceInterest || 'N/A'}`,
-              `Timeline: ${timeline || 'N/A'}`,
-              `Message:\n${message}`
-            ].join('\n')
-          })
+        const resend = new Resend(process.env.RESEND_API_KEY);
+        const { error: resendError } = await resend.emails.send({
+          from: fromEmail,
+          to: [recipientEmail],
+          replyTo: workEmail,
+          subject: `[${referenceId}] New Enterprise Inquiry: ${serviceInterest || 'General Consultation'}`,
+          text: [
+            `Reference ID: ${referenceId}`,
+            `Name: ${fullName}`,
+            `Email: ${workEmail}`,
+            `Phone: ${phoneNumber || 'N/A'}`,
+            `Company: ${companyName || 'N/A'}`,
+            `Subject / Service: ${serviceInterest || 'N/A'}`,
+            `Timeline: ${timeline || 'N/A'}`,
+            `\nMessage:\n${message}`
+          ].join('\n')
         });
-        emailDispatched = emailRes.ok;
-      } else {
-        console.log(`[ZisanTech Contact] Inquiry ${referenceId} queued for ${recipientEmail} from ${workEmail}`);
+        if (resendError) {
+          return sendJson(res, 502, { error: 'Failed to dispatch email notification.' });
+        }
+        emailDispatched = true;
       }
 
       return sendJson(res, 200, {
         success: true,
         referenceId,
-        recipientEmail,
         emailDispatched
       });
     }

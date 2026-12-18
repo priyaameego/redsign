@@ -270,7 +270,7 @@ export const Navbar: React.FC = () => {
       </div>
 
       {/* 2. MAIN HEADER: Brand Logo (Left), Navigation (Center), Authentic SAP Gold Partner (Right) */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex items-center justify-between relative">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-3 pb-1.5 flex items-center justify-between relative">
         {/* Left: Official ZisanTech Brand Logo (Restored original clean vector logo) */}
         <button
           onClick={() => {
@@ -284,9 +284,9 @@ export const Navbar: React.FC = () => {
           aria-label="ZisanTech Home"
         >
           <img
-            src="/zisantech_enterprise_logo.jpg"
+            src="/zisantech_enterprise_logo.png"
             alt="ZisanTech - INNOVATE • DEVELOP • GROW"
-            className="h-11 sm:h-14 w-auto object-contain"
+            className="h-9 sm:h-11 w-auto object-contain"
             onError={(e) => {
               const target = e.target as HTMLImageElement;
               target.src = '/zisantech_logo_transparent.png';
