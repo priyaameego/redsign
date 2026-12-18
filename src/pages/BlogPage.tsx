@@ -50,7 +50,9 @@ export const BlogPage: React.FC = () => {
       }
       return BLOGS;
     },
-    initialData: BLOGS
+    initialData: BLOGS,
+    initialDataUpdatedAt: 0,
+    staleTime: 0
   });
 
   // Framer Motion Scroll Hooks for Interactive Up/Down Animation

@@ -480,6 +480,13 @@ export const Footer: React.FC = () => {
             </a>
             <span className="text-slate-600">|</span>
             <Link
+              to="/admin/login"
+              className="hover:text-white transition-colors cursor-pointer"
+            >
+              Admin Portal
+            </Link>
+            <span className="text-slate-600">|</span>
+            <Link
               to="/admin"
               className="text-slate-500 hover:text-white transition-colors cursor-pointer"
             >
