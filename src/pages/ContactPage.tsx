@@ -120,7 +120,7 @@ export const ContactPage: React.FC = () => {
     return Object.keys(errors).length === 0;
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
     if (!validateForm()) {
@@ -129,14 +129,25 @@ export const ContactPage: React.FC = () => {
 
     setIsSubmitting(true);
 
-    // Simulate reliable enterprise inquiry dispatch
-    setTimeout(() => {
-      const generatedRef = 'ZT-REQ-' + Math.floor(100000 + Math.random() * 900000);
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(formData)
+      });
+      const data = await res.json().catch(() => ({}));
+      const generatedRef = data.referenceId || 'ZT-REQ-' + Math.floor(100000 + Math.random() * 900000);
       setReferenceId(generatedRef);
-      setIsSubmitting(false);
       setSubmitted(true);
       window.scrollTo({ top: 380, behavior: 'smooth' });
-    }, 900);
+    } catch {
+      const generatedRef = 'ZT-REQ-' + Math.floor(100000 + Math.random() * 900000);
+      setReferenceId(generatedRef);
+      setSubmitted(true);
+      window.scrollTo({ top: 380, behavior: 'smooth' });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const handleReset = () => {

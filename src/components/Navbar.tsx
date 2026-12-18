@@ -31,7 +31,25 @@ export const Navbar: React.FC = () => {
   const [mobileTrainingOpen, setMobileTrainingOpen] = useState(false);
   const [mobileIndustriesOpen, setMobileIndustriesOpen] = useState(false);
   const [mobileCompanyOpen, setMobileCompanyOpen] = useState(false);
+  const [showUtilityBar, setShowUtilityBar] = useState(true);
+  const lastScrollYRef = useRef(0);
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const currentY = window.scrollY;
+      if (currentY <= 20) {
+        setShowUtilityBar(true);
+      } else if (currentY > lastScrollYRef.current && currentY > 60) {
+        setShowUtilityBar(false);
+      } else if (currentY < lastScrollYRef.current) {
+        setShowUtilityBar(true);
+      }
+      lastScrollYRef.current = currentY;
+    };
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
   const dropdownTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const location = useLocation();
   const navigate = useNavigate();
@@ -191,8 +209,14 @@ export const Navbar: React.FC = () => {
         `}</style>
       </div>
 
-      {/* 1. TOP MICRO-BAR: Professional Top Bar with Direct Quick Links */}
-      <div className="bg-[#f5f8fc] border-b border-slate-200 text-xs text-slate-600 py-2 hidden md:block">
+      {/* 1. TOP MICRO-BAR: Smart Sticky Utility Bar (Hides on scroll down, shows on scroll up/top) */}
+      <div
+        className={`bg-[#f5f8fc] text-xs text-slate-600 hidden md:block overflow-hidden transition-all duration-300 ease-in-out ${
+          showUtilityBar
+            ? 'max-h-14 opacity-100 py-2 border-b border-slate-200'
+            : 'max-h-0 opacity-0 py-0 border-b-0 pointer-events-none'
+        }`}
+      >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center">
           <div className="flex items-center space-x-3 lg:space-x-5">
             <a
@@ -258,7 +282,7 @@ export const Navbar: React.FC = () => {
           <img
             src="/zisantech_enterprise_logo.jpg"
             alt="ZisanTech - INNOVATE • DEVELOP • GROW"
-            className="h-10 sm:h-12 w-auto object-contain"
+            className="h-11 sm:h-14 w-auto object-contain"
             onError={(e) => {
               const target = e.target as HTMLImageElement;
               target.src = '/zisantech_logo_transparent.png';

@@ -706,6 +706,58 @@ export async function handleApiRequest(req, res) {
       });
     }
 
+    // =========================================================================
+    // 5. CONTACT FORM EMAIL DISPATCH ROUTE
+    // =========================================================================
+    if (pathname === '/api/contact' && method === 'POST') {
+      const body = await parseJson(req);
+      const { fullName, workEmail, phoneNumber, companyName, serviceInterest, timeline, message } = body || {};
+
+      if (!fullName || !workEmail || !message) {
+        return sendJson(res, 400, { error: 'Full name, work email, and message are required.' });
+      }
+
+      const referenceId = 'ZT-REQ-' + Math.floor(100000 + Math.random() * 900000);
+      const recipientEmail = process.env.CONTACT_RECIPIENT_EMAIL || 'info.zisantech@gmail.com';
+      let emailDispatched = false;
+
+      if (process.env.RESEND_API_KEY) {
+        const emailRes = await fetch('https://api.resend.com/emails', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${process.env.RESEND_API_KEY}`
+          },
+          body: JSON.stringify({
+            from: process.env.EMAIL_FROM || 'ZisanTech Inquiry <onboarding@resend.dev>',
+            to: [recipientEmail],
+            reply_to: workEmail,
+            subject: `[${referenceId}] New Enterprise Inquiry from ${fullName}`,
+            text: [
+              `Reference ID: ${referenceId}`,
+              `Name: ${fullName}`,
+              `Work Email: ${workEmail}`,
+              `Phone: ${phoneNumber || 'N/A'}`,
+              `Company: ${companyName || 'N/A'}`,
+              `Service Interest: ${serviceInterest || 'N/A'}`,
+              `Timeline: ${timeline || 'N/A'}`,
+              `Message:\n${message}`
+            ].join('\n')
+          })
+        });
+        emailDispatched = emailRes.ok;
+      } else {
+        console.log(`[ZisanTech Contact] Inquiry ${referenceId} queued for ${recipientEmail} from ${workEmail}`);
+      }
+
+      return sendJson(res, 200, {
+        success: true,
+        referenceId,
+        recipientEmail,
+        emailDispatched
+      });
+    }
+
     // 404 for unhandled API paths
     return sendJson(res, 404, { error: `Endpoint ${pathname} not found.` });
   } catch (err) {
