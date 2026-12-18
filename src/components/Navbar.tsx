@@ -33,21 +33,45 @@ export const Navbar: React.FC = () => {
   const [mobileCompanyOpen, setMobileCompanyOpen] = useState(false);
   const [showUtilityBar, setShowUtilityBar] = useState(true);
   const lastScrollYRef = useRef(0);
+  const isTogglingRef = useRef(false);
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
 
   useEffect(() => {
     const handleScroll = () => {
+      if (isTogglingRef.current) {
+        lastScrollYRef.current = window.scrollY;
+        return;
+      }
+
       const currentY = window.scrollY;
       const diff = currentY - lastScrollYRef.current;
 
       if (currentY <= 20) {
-        setShowUtilityBar(true);
+        setShowUtilityBar((prev) => {
+          if (!prev) {
+            isTogglingRef.current = true;
+            setTimeout(() => { isTogglingRef.current = false; }, 350);
+          }
+          return true;
+        });
         lastScrollYRef.current = currentY;
-      } else if (diff > 10 && currentY > 100) {
-        setShowUtilityBar(false);
+      } else if (diff > 15 && currentY > 120) {
+        setShowUtilityBar((prev) => {
+          if (prev) {
+            isTogglingRef.current = true;
+            setTimeout(() => { isTogglingRef.current = false; }, 350);
+          }
+          return false;
+        });
         lastScrollYRef.current = currentY;
-      } else if (diff < -10) {
-        setShowUtilityBar(true);
+      } else if (diff < -15) {
+        setShowUtilityBar((prev) => {
+          if (!prev) {
+            isTogglingRef.current = true;
+            setTimeout(() => { isTogglingRef.current = false; }, 350);
+          }
+          return true;
+        });
         lastScrollYRef.current = currentY;
       }
     };
