@@ -38,14 +38,18 @@ export const Navbar: React.FC = () => {
   useEffect(() => {
     const handleScroll = () => {
       const currentY = window.scrollY;
+      const diff = currentY - lastScrollYRef.current;
+
       if (currentY <= 20) {
         setShowUtilityBar(true);
-      } else if (currentY > lastScrollYRef.current && currentY > 60) {
+        lastScrollYRef.current = currentY;
+      } else if (diff > 10 && currentY > 100) {
         setShowUtilityBar(false);
-      } else if (currentY < lastScrollYRef.current) {
+        lastScrollYRef.current = currentY;
+      } else if (diff < -10) {
         setShowUtilityBar(true);
+        lastScrollYRef.current = currentY;
       }
-      lastScrollYRef.current = currentY;
     };
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
@@ -266,7 +270,7 @@ export const Navbar: React.FC = () => {
       </div>
 
       {/* 2. MAIN HEADER: Brand Logo (Left), Navigation (Center), Authentic SAP Gold Partner (Right) */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between relative">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex items-center justify-between relative">
         {/* Left: Official ZisanTech Brand Logo (Restored original clean vector logo) */}
         <button
           onClick={() => {

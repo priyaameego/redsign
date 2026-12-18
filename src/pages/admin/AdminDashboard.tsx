@@ -71,7 +71,7 @@ export const AdminDashboard: React.FC = () => {
             <Link to="/" className="flex items-center gap-2 group cursor-pointer" title="Return to ZisanTech Home">
               <div className="bg-white px-3 py-1 rounded-lg shadow-sm border border-white/20 flex items-center transition-transform group-hover:scale-105">
                 <img
-                  src="/zisantech_official_logo.png"
+                  src="/zisantech_enterprise_logo.jpg"
                   alt="ZisanTech"
                   className="h-7 sm:h-8 w-auto object-contain"
                   onError={(e) => {
@@ -147,9 +147,10 @@ export const AdminDashboard: React.FC = () => {
         {/* Quick KPI Stat Cards */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
           {/* Card 1: Total Blogs */}
-          <div className="bg-white p-5 sm:p-6 rounded-2xl border border-slate-200/90 shadow-sm flex items-center justify-between">
+          <div className="relative bg-gradient-to-br from-white via-white to-[#f4f8fe] p-5 sm:p-6 rounded-2xl border border-slate-200/90 hover:border-[#087FE5]/50 shadow-sm hover:shadow-lg transition-all duration-300 flex items-center justify-between overflow-hidden group">
+            <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#063B83] via-[#087FE5] to-[#38BDF8]" />
             <div>
-              <span className="text-xs font-bold text-slate-500 uppercase tracking-wider block">
+              <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider block">
                 Total Blogs
               </span>
               <div className="text-2xl sm:text-3xl font-extrabold text-[#0c1e3d] mt-1 font-mono">
@@ -159,15 +160,16 @@ export const AdminDashboard: React.FC = () => {
                 ✓ {blogStats.published} Published Live
               </div>
             </div>
-            <div className="w-12 h-12 rounded-2xl bg-blue-50 text-[#087FE5] flex items-center justify-center flex-shrink-0">
+            <div className="w-12 h-12 rounded-2xl bg-blue-50 text-[#087FE5] group-hover:bg-[#087FE5] group-hover:text-white transition-colors flex items-center justify-center flex-shrink-0">
               <FileText className="w-6 h-6" />
             </div>
           </div>
 
           {/* Card 2: Draft Blogs */}
-          <div className="bg-white p-5 sm:p-6 rounded-2xl border border-slate-200/90 shadow-sm flex items-center justify-between">
+          <div className="relative bg-gradient-to-br from-white via-white to-amber-50/30 p-5 sm:p-6 rounded-2xl border border-slate-200/90 hover:border-amber-400/60 shadow-sm hover:shadow-lg transition-all duration-300 flex items-center justify-between overflow-hidden group">
+            <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-amber-500 to-orange-400" />
             <div>
-              <span className="text-xs font-bold text-slate-500 uppercase tracking-wider block">
+              <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider block">
                 Draft Blogs
               </span>
               <div className="text-2xl sm:text-3xl font-extrabold text-[#0c1e3d] mt-1 font-mono">
@@ -177,15 +179,16 @@ export const AdminDashboard: React.FC = () => {
                 Hidden from public view
               </div>
             </div>
-            <div className="w-12 h-12 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center flex-shrink-0">
+            <div className="w-12 h-12 rounded-2xl bg-amber-50 text-amber-600 group-hover:bg-amber-500 group-hover:text-white transition-colors flex items-center justify-center flex-shrink-0">
               <Clock className="w-6 h-6" />
             </div>
           </div>
 
           {/* Card 3: Total Gallery Posts */}
-          <div className="bg-white p-5 sm:p-6 rounded-2xl border border-slate-200/90 shadow-sm flex items-center justify-between">
+          <div className="relative bg-gradient-to-br from-white via-white to-purple-50/30 p-5 sm:p-6 rounded-2xl border border-slate-200/90 hover:border-purple-400/60 shadow-sm hover:shadow-lg transition-all duration-300 flex items-center justify-between overflow-hidden group">
+            <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-purple-600 to-indigo-500" />
             <div>
-              <span className="text-xs font-bold text-slate-500 uppercase tracking-wider block">
+              <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider block">
                 Gallery Posts
               </span>
               <div className="text-2xl sm:text-3xl font-extrabold text-[#0c1e3d] mt-1 font-mono">
@@ -195,15 +198,16 @@ export const AdminDashboard: React.FC = () => {
                 ✓ {galleryStats.published} Live Showcases
               </div>
             </div>
-            <div className="w-12 h-12 rounded-2xl bg-purple-50 text-purple-600 flex items-center justify-center flex-shrink-0">
+            <div className="w-12 h-12 rounded-2xl bg-purple-50 text-purple-600 group-hover:bg-purple-600 group-hover:text-white transition-colors flex items-center justify-center flex-shrink-0">
               <Images className="w-6 h-6" />
             </div>
           </div>
 
           {/* Card 4: Draft Gallery */}
-          <div className="bg-white p-5 sm:p-6 rounded-2xl border border-slate-200/90 shadow-sm flex items-center justify-between">
+          <div className="relative bg-gradient-to-br from-white via-white to-slate-50 p-5 sm:p-6 rounded-2xl border border-slate-200/90 hover:border-slate-400/60 shadow-sm hover:shadow-lg transition-all duration-300 flex items-center justify-between overflow-hidden group">
+            <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-slate-600 to-slate-400" />
             <div>
-              <span className="text-xs font-bold text-slate-500 uppercase tracking-wider block">
+              <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider block">
                 Draft Galleries
               </span>
               <div className="text-2xl sm:text-3xl font-extrabold text-[#0c1e3d] mt-1 font-mono">
@@ -213,42 +217,41 @@ export const AdminDashboard: React.FC = () => {
                 Unpublished offline drafts
               </div>
             </div>
-            <div className="w-12 h-12 rounded-2xl bg-slate-100 text-slate-600 flex items-center justify-center flex-shrink-0">
+            <div className="w-12 h-12 rounded-2xl bg-slate-100 text-slate-600 group-hover:bg-slate-700 group-hover:text-white transition-colors flex items-center justify-center flex-shrink-0">
               <Layers className="w-6 h-6" />
             </div>
           </div>
         </div>
 
         {/* =========================================================================
-            ADMIN MODULE TABS
+            ADMIN MODULE TABS (Executive Segmented Control)
         ========================================================================= */}
-        <div className="border-b border-slate-200 flex items-center gap-6">
+        <div className="inline-flex flex-wrap items-center gap-2 p-1.5 rounded-2xl bg-white border border-slate-200/90 shadow-xs">
           <button
             onClick={() => setActiveTab('blogs')}
-            className={`pb-3.5 text-sm font-bold flex items-center gap-2 border-b-2 transition-all cursor-pointer ${
+            className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 transition-all cursor-pointer ${
               activeTab === 'blogs'
-                ? 'text-[#063B83] border-[#063B83]'
-                : 'text-slate-500 border-transparent hover:text-slate-800'
+                ? 'bg-[#071B49] text-white shadow-md'
+                : 'text-slate-600 hover:text-[#071B49] hover:bg-slate-50'
             }`}
           >
             <FileText className="w-4 h-4" />
             <span>Blog Posts Management</span>
-            <span className="px-2 py-0.5 rounded-full text-[10px] bg-slate-100 text-slate-700">
+            <span className={`px-2 py-0.5 rounded-full text-[11px] font-mono ${activeTab === 'blogs' ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-600'}`}>
               {blogStats.total}
             </span>
           </button>
-
           <button
             onClick={() => setActiveTab('gallery')}
-            className={`pb-3.5 text-sm font-bold flex items-center gap-2 border-b-2 transition-all cursor-pointer ${
+            className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 transition-all cursor-pointer ${
               activeTab === 'gallery'
-                ? 'text-[#063B83] border-[#063B83]'
-                : 'text-slate-500 border-transparent hover:text-slate-800'
+                ? 'bg-[#071B49] text-white shadow-md'
+                : 'text-slate-600 hover:text-[#071B49] hover:bg-slate-50'
             }`}
           >
             <Images className="w-4 h-4" />
-            <span>Custom Gallery & Projects</span>
-            <span className="px-2 py-0.5 rounded-full text-[10px] bg-slate-100 text-slate-700">
+            <span>Custom Gallery &amp; Projects</span>
+            <span className={`px-2 py-0.5 rounded-full text-[11px] font-mono ${activeTab === 'gallery' ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-600'}`}>
               {galleryStats.total}
             </span>
           </button>
