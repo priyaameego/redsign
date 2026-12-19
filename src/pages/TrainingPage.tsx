@@ -242,7 +242,7 @@ export const TrainingPage: React.FC = () => {
       <section className="relative min-h-[500px] lg:min-h-[540px] bg-[#020b1e] text-white overflow-hidden flex items-center border-b border-white/10">
         {/* Background Visual with Cinematic Ken Burns Slow Pan/Zoom */}
         <motion.img
-          src="/hero_sap_boardroom_luxury.jpg"
+          src="/hero_training_common.jpg"
           alt="Enterprise SAP Training Programs"
           animate={{
             scale: [1.02, 1.12],

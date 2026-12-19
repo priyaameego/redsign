@@ -223,7 +223,7 @@ export const DETAILED_SERVICES_MAP: Record<string, DetailedService> = {
     heroHeadline: '24/7 SLA-Governed Operational Continuity',
     heroHighlight: 'Through Expert SAP AMS Support',
     heroTagline: 'Protect your mission-critical ERP environment with proactive health monitoring, rapid ticket resolution, and continuous performance tuning.',
-    heroImage: '/sap ams2.jpg',
+    heroImage: '/hero_sap_ams.jpg',
     secondaryImage: '/sap ams2.jpg',
     sliderSlides: [
       {
@@ -383,7 +383,7 @@ export const DETAILED_SERVICES_MAP: Record<string, DetailedService> = {
     heroHeadline: 'Business Transformation as a Service',
     heroHighlight: 'Accelerated with RISE with SAP',
     heroTagline: 'Unify cloud ERP software, industry best practices, process intelligence, and hyperscaler infrastructure into one agile transformation journey.',
-    heroImage: '/saprise.jpg',
+    heroImage: '/hero_rise_sap.jpg',
     secondaryImage: '/exact_sap_consulting_hd.jpg',
     sliderSlides: [
       {
@@ -703,7 +703,7 @@ export const DETAILED_SERVICES_MAP: Record<string, DetailedService> = {
     heroHeadline: 'Connected Enterprise Architecture',
     heroHighlight: 'Through SAP Integration Suite & BTP',
     heroTagline: 'Seamlessly bridge your SAP core with third-party cloud platforms, SaaS solutions, logistics APIs, and bespoke side-by-side extensions.',
-    heroImage: '/sap btm.webp',
+    heroImage: '/hero_sap_btp.jpg',
     secondaryImage: '/photo-1504384308090-c894fdcc538d.jpg',
     sliderSlides: [
       {
