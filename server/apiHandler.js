@@ -735,7 +735,7 @@ export async function handleApiRequest(req, res) {
       globalThis.__contactCooldown.set(workEmail.toLowerCase().trim(), now);
 
       const referenceId = 'ZT-REQ-' + Math.floor(100000 + Math.random() * 900000);
-      const recipientEmail = process.env.RECIPIENT_EMAIL || 'priya.ameego@gmail.com';
+      const recipientEmail = process.env.RECIPIENT_EMAIL || 'info.zisantech@gmail.com';
       const fromEmail = process.env.FROM_EMAIL || process.env.EMAIL_FROM || 'onboarding@resend.dev';
       let emailDispatched = false;
 
