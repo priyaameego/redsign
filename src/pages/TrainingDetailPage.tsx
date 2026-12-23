@@ -112,6 +112,8 @@ export const TrainingDetailPage: React.FC = () => {
     message: ''
   });
   const [formSubmitted, setFormSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
 
   // Lookup module: prioritize slug, fallback to id, category, or code
   let moduleData: DetailedTrainingModule | undefined;
@@ -216,12 +218,49 @@ export const TrainingDetailPage: React.FC = () => {
   const BRAND_GRADIENT = 'from-[#087FE5] via-[#0664B5] to-[#043E7A]';
   const BANNER_GRADIENT = 'from-[#063B83] via-[#042A63] to-[#02183B]';
 
-  const handleFormSubmit = (e: React.FormEvent) => {
+  const handleFormSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setFormSubmitted(true);
-    setTimeout(() => {
-      setIsModalOpen(false);
-    }, 2800);
+    if (isSubmitting) return;
+
+    setIsSubmitting(true);
+    setSubmitError(null);
+
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          fullName: formData.name.trim(),
+          workEmail: formData.email.trim(),
+          phoneNumber: formData.phone.trim(),
+          serviceInterest: `Training Enrollment: ${moduleData.code} (${moduleData.title}) - ${formData.mode}`,
+          message:
+            formData.message?.trim() ||
+            `Enrollment request for ${moduleData.title} (${formData.mode})`,
+        }),
+      });
+
+      const data = await response.json().catch(() => null);
+
+      if (!response.ok || !data?.success) {
+        throw new Error(
+          data?.error || data?.message || 'Unable to submit your enrollment request. Please try again.'
+        );
+      }
+
+      setFormSubmitted(true);
+      setTimeout(() => {
+        setIsModalOpen(false);
+      }, 2800);
+    } catch (error) {
+      setSubmitError(
+        error instanceof Error
+          ? error.message
+          : 'Unable to submit your enrollment request. Please try again.'
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -1430,12 +1469,19 @@ export const TrainingDetailPage: React.FC = () => {
                     />
                   </div>
 
+                  {submitError && (
+                    <div className="rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-xs font-medium text-red-700">
+                      {submitError}
+                    </div>
+                  )}
+
                   <button
                     type="submit"
-                    className="w-full py-3.5 rounded-xl bg-gradient-to-r from-[#087FE5] via-[#0664B5] to-[#043E7A] text-white font-bold text-sm shadow-lg hover:shadow-xl transition-all cursor-pointer flex items-center justify-center gap-2"
+                    disabled={isSubmitting}
+                    className="w-full py-3.5 rounded-xl bg-gradient-to-r from-[#087FE5] via-[#0664B5] to-[#043E7A] text-white font-bold text-sm shadow-lg hover:shadow-xl transition-all cursor-pointer flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed"
                   >
                     <Send className="w-4 h-4" />
-                    <span>Submit Enrollment Request</span>
+                    <span>{isSubmitting ? 'Submitting...' : 'Submit Enrollment Request'}</span>
                   </button>
 
                   <p className="text-[11px] text-slate-400 text-center">
