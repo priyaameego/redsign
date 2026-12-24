@@ -847,7 +847,7 @@ export const ConceptEnterprise: React.FC = () => {
                 </span>
               </motion.div>
 
-              {/* Metric 2: 120+ HAPPY CLIENTS */}
+              {/* Metric 2: 20+ BUSINESS CLIENT */}
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -859,15 +859,15 @@ export const ConceptEnterprise: React.FC = () => {
                   className="text-4xl sm:text-5xl font-extrabold text-[#22D3EE] font-heading tracking-tight leading-none transition-transform duration-300 group-hover:scale-105"
                   style={{ textShadow: '0 0 22px rgba(34,211,238,0.45)' }}
                 >
-                  <MetricCounter target={120} suffix="+" duration={2800} />
+                  <MetricCounter target={20} suffix="+" duration={2400} />
                 </p>
                 <div className="w-20 h-1 rounded-full bg-gradient-to-r from-[#08B9E8] via-[#22D3EE] to-[#08B9E8] shadow-[0_0_12px_rgba(34,211,238,0.85)] my-4 transition-all duration-300 group-hover:w-24" />
                 <span className="text-xs sm:text-sm font-medium text-slate-200 uppercase tracking-wider">
-                  HAPPY CLIENTS
+                  BUSINESS CLIENT
                 </span>
               </motion.div>
 
-              {/* Metric 3: 50+ SAP CONSULTANTS */}
+              {/* Metric 3: 90% REPEAT ENGAGEMENT */}
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -879,11 +879,11 @@ export const ConceptEnterprise: React.FC = () => {
                   className="text-4xl sm:text-5xl font-extrabold text-[#22D3EE] font-heading tracking-tight leading-none transition-transform duration-300 group-hover:scale-105"
                   style={{ textShadow: '0 0 22px rgba(34,211,238,0.45)' }}
                 >
-                  <MetricCounter target={50} suffix="+" duration={2600} />
+                  <MetricCounter target={90} suffix="%" duration={2600} />
                 </p>
                 <div className="w-20 h-1 rounded-full bg-gradient-to-r from-[#08B9E8] via-[#22D3EE] to-[#08B9E8] shadow-[0_0_12px_rgba(34,211,238,0.85)] my-4 transition-all duration-300 group-hover:w-24" />
                 <span className="text-xs sm:text-sm font-medium text-slate-200 uppercase tracking-wider">
-                  SAP CONSULTANTS
+                  REPEAT ENGAGEMENT
                 </span>
               </motion.div>
 
