@@ -447,7 +447,7 @@ export const ConceptEnterprise: React.FC = () => {
               <div className="absolute top-0 right-0 w-24 h-24 bg-gradient-to-br from-[#08B9E8]/35 to-transparent rounded-bl-full opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none z-10" />
             </motion.div>
 
-            {/* Floating Counter Badge: 360+ Satisfied Clients */}
+            {/* Floating Counter Badge: 24/7 Global Enterprise Delivery */}
             <motion.div
               initial={{ scale: 0.85, opacity: 0 }}
               whileInView={{ scale: 1, opacity: 1 }}
@@ -464,7 +464,7 @@ export const ConceptEnterprise: React.FC = () => {
 
               {/* Gradient Sapphire Icon with Status Pip */}
               <div className="relative w-11 h-11 rounded-xl bg-gradient-to-br from-[#063B83] via-[#087FE5] to-[#08B9E8] text-white flex items-center justify-center font-medium shadow-md shadow-[#087FE5]/30 flex-shrink-0 border border-white/20">
-                <Users className="w-5 h-5 drop-shadow-sm" />
+                <Globe className="w-5 h-5 drop-shadow-sm" />
                 {/* Active Enterprise Indicator */}
                 <span className="absolute -top-1 -right-1 flex h-2.5 w-2.5">
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
@@ -475,14 +475,14 @@ export const ConceptEnterprise: React.FC = () => {
               <div>
                 <div className="flex items-center gap-1.5">
                   <span className="text-xl sm:text-2xl font-bold text-[#063B83] font-outfit tracking-tight">
-                    360+
+                    24/7
                   </span>
                   <span className="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-[#087FE5]/10 text-[#087FE5] border border-[#087FE5]/20 tracking-wide uppercase">
                     Global
                   </span>
                 </div>
                 <p className="text-[11px] sm:text-xs font-semibold text-slate-600 mt-0.5 tracking-tight flex items-center gap-1">
-                  Satisfied Enterprise Clients
+                  Enterprise SAP Delivery
                 </p>
               </div>
             </motion.div>
@@ -705,152 +705,208 @@ export const ConceptEnterprise: React.FC = () => {
       </section>
 
       {/* =========================================================================
-          6. ZisanTech FUN FACTS / METRICS STRIP (Tailored Enterprise Brand Card Design)
+          6. ZisanTech FUN FACTS / METRICS STRIP (Premium Dark Highlighted Glance Banner)
       ========================================================================= */}
-      <section id="metrics" className="relative py-14 bg-[#f8fafc] border-y border-slate-200">
+      <section id="metrics" className="relative py-10 sm:py-14 bg-[#f8fafc]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
-
-            {/* Card 1: 10+ YEARS OF TRUST */}
+          <div className="relative overflow-hidden rounded-3xl bg-gradient-to-b from-[#031229] via-[#020B1C] to-[#010714] px-6 py-12 sm:px-10 sm:py-16 shadow-2xl border border-[#087FE5]/25">
+            {/* Ambient Top Radial Glow */}
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-40px" }}
-              transition={{ duration: 0.5, delay: 0.1 }}
-              whileHover={{ y: -5 }}
-              className="group relative bg-white rounded-2xl p-6 sm:p-7 shadow-sm hover:shadow-xl hover:shadow-[#063B83]/10 border border-slate-200/90 hover:border-[#063B83] transition-all duration-300 flex flex-col justify-between overflow-hidden cursor-default"
+              animate={{ opacity: [0.35, 0.65, 0.35], scale: [0.96, 1.06, 0.96] }}
+              transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
+              className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[620px] h-[280px] rounded-full blur-3xl"
+              style={{
+                background: 'radial-gradient(circle, rgba(34,211,238,0.45) 0%, rgba(8,127,229,0.18) 50%, transparent 75%)',
+              }}
+            />
+
+            {/* Animated Futuristic Network Lines & Glowing Nodes (Left & Right) */}
+            <svg
+              className="pointer-events-none absolute inset-0 w-full h-full opacity-55"
+              viewBox="0 0 1200 400"
+              preserveAspectRatio="none"
+              aria-hidden="true"
             >
-              {/* Soft Signature Watermark Corner Curve (Matches Website Services/Training Cards) */}
-              <div className="absolute top-0 right-0 w-24 h-24 bg-gradient-to-br from-[#063B83]/10 to-transparent rounded-bl-full pointer-events-none group-hover:from-[#063B83]/20 transition-all duration-500" />
+              <defs>
+                <linearGradient id="cyanBeamLeft" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stopColor="#22D3EE" stopOpacity="0.8" />
+                  <stop offset="100%" stopColor="#087FE5" stopOpacity="0" />
+                </linearGradient>
+                <linearGradient id="cyanBeamRight" x1="100%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stopColor="#22D3EE" stopOpacity="0.8" />
+                  <stop offset="100%" stopColor="#087FE5" stopOpacity="0" />
+                </linearGradient>
+              </defs>
 
-              <div>
-                {/* Top Badge: Matches website's blue pill tags */}
-                <div className="flex items-center justify-between mb-4">
-                  <span className="text-[11px] font-mono font-bold text-[#063B83] bg-blue-50/90 border border-blue-200/60 px-2.5 py-1 rounded-md shadow-xs group-hover:bg-[#063B83] group-hover:text-white transition-colors">
-                    EXPERIENCE
-                  </span>
-                  <div className="w-2 h-2 rounded-full bg-[#063B83]/30 group-hover:bg-[#063B83] transition-colors" />
-                </div>
+              {/* Left Tech Network Rays */}
+              <motion.path
+                d="M 40 30 L 240 190 M 110 70 L 310 220 M 20 140 L 210 250 M 150 20 L 280 140"
+                stroke="url(#cyanBeamLeft)"
+                strokeWidth="1.2"
+                fill="none"
+                initial={{ pathLength: 0.3, opacity: 0.4 }}
+                animate={{ pathLength: [0.3, 1, 0.3], opacity: [0.35, 0.85, 0.35] }}
+                transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}
+              />
+              {/* Right Tech Network Rays */}
+              <motion.path
+                d="M 1160 30 L 960 190 M 1090 70 L 890 220 M 1180 140 L 990 250 M 1050 20 L 920 140"
+                stroke="url(#cyanBeamRight)"
+                strokeWidth="1.2"
+                fill="none"
+                initial={{ pathLength: 0.3, opacity: 0.4 }}
+                animate={{ pathLength: [0.3, 1, 0.3], opacity: [0.35, 0.85, 0.35] }}
+                transition={{ duration: 5.5, repeat: Infinity, ease: 'easeInOut', delay: 0.8 }}
+              />
 
-                {/* Number: Regular Semibold/Medium (Not Overly Bold) */}
-                <p className="text-3xl sm:text-4xl lg:text-[42px] font-semibold text-[#063B83] font-heading tracking-tight leading-tight group-hover:text-[#087FE5] transition-colors my-2">
+              {/* Pulsing Cyan Network Nodes */}
+              {[
+                { cx: 88, cy: 64, r: 3.5, delay: 0 },
+                { cx: 185, cy: 138, r: 2.5, delay: 0.6 },
+                { cx: 48, cy: 165, r: 2.8, delay: 1.2 },
+                { cx: 1112, cy: 64, r: 3.5, delay: 0.4 },
+                { cx: 1015, cy: 138, r: 2.5, delay: 1.0 },
+                { cx: 1152, cy: 165, r: 2.8, delay: 1.6 },
+                { cx: 600, cy: 335, r: 4, delay: 0.2 },
+                { cx: 390, cy: 355, r: 3, delay: 0.9 },
+                { cx: 810, cy: 355, r: 3, delay: 1.4 },
+              ].map((node, i) => (
+                <motion.circle
+                  key={i}
+                  cx={node.cx}
+                  cy={node.cy}
+                  r={node.r}
+                  fill="#22D3EE"
+                  animate={{ opacity: [0.3, 1, 0.3], r: [node.r * 0.8, node.r * 1.45, node.r * 0.8] }}
+                  transition={{ duration: 2.8, repeat: Infinity, ease: 'easeInOut', delay: node.delay }}
+                />
+              ))}
+            </svg>
+
+            {/* 3D Perspective Glowing Cyber Grid Floor */}
+            <div
+              className="pointer-events-none absolute inset-x-0 bottom-0 h-44 overflow-hidden opacity-60"
+              style={{
+                maskImage: 'linear-gradient(to top, black 25%, transparent 100%)',
+                WebkitMaskImage: 'linear-gradient(to top, black 25%, transparent 100%)',
+              }}
+            >
+              <motion.div
+                animate={{ backgroundPosition: ['0px 0px', '0px 44px'] }}
+                transition={{ duration: 3.5, repeat: Infinity, ease: 'linear' }}
+                className="w-full h-[220%] origin-bottom"
+                style={{
+                  transform: 'perspective(420px) rotateX(62deg)',
+                  backgroundImage:
+                    'linear-gradient(to right, rgba(34,211,238,0.28) 1px, transparent 1px), linear-gradient(to bottom, rgba(34,211,238,0.28) 1px, transparent 1px)',
+                  backgroundSize: '44px 44px',
+                }}
+              />
+            </div>
+
+            {/* Bottom Center Horizon Glow */}
+            <div
+              className="pointer-events-none absolute bottom-0 left-1/2 -translate-x-1/2 w-[520px] h-28 opacity-55 blur-2xl"
+              style={{
+                background: 'radial-gradient(ellipse at bottom, rgba(34,211,238,0.45), transparent 70%)',
+              }}
+            />
+
+            {/* Section Heading */}
+            <motion.div
+              initial={{ opacity: 0, y: 14 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-40px' }}
+              transition={{ duration: 0.5 }}
+              className="relative z-10 text-center mb-10 sm:mb-12"
+            >
+              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white font-heading tracking-tight">
+                ZisanTech at a Glance
+              </h2>
+            </motion.div>
+
+            {/* 4 Highlighted Metrics */}
+            <div className="relative z-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 lg:divide-x divide-white/15">
+              {/* Metric 1: 10+ YEARS OF TRUST */}
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: '-40px' }}
+                transition={{ duration: 0.5, delay: 0.1 }}
+                className="group flex flex-col items-center text-center px-6 py-6 lg:py-2"
+              >
+                <p
+                  className="text-4xl sm:text-5xl font-extrabold text-[#22D3EE] font-heading tracking-tight leading-none transition-transform duration-300 group-hover:scale-105"
+                  style={{ textShadow: '0 0 22px rgba(34,211,238,0.45)' }}
+                >
                   <MetricCounter target={10} suffix="+" duration={2400} />
                 </p>
-              </div>
-
-              {/* Bottom Label Strip */}
-              <div className="mt-4 pt-3.5 border-t border-slate-100 flex items-center justify-between">
-                <span className="text-xs font-semibold text-slate-600 uppercase tracking-wider">
+                <div className="w-20 h-1 rounded-full bg-gradient-to-r from-[#08B9E8] via-[#22D3EE] to-[#08B9E8] shadow-[0_0_12px_rgba(34,211,238,0.85)] my-4 transition-all duration-300 group-hover:w-24" />
+                <span className="text-xs sm:text-sm font-medium text-slate-200 uppercase tracking-wider">
                   YEARS OF TRUST
                 </span>
-                <span className="text-[11px] font-mono text-slate-400 group-hover:text-[#063B83] transition-colors">
-                  01
-                </span>
-              </div>
-            </motion.div>
+              </motion.div>
 
-            {/* Card 2: 120+ HAPPY CLIENTS */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-40px" }}
-              transition={{ duration: 0.5, delay: 0.2 }}
-              whileHover={{ y: -5 }}
-              className="group relative bg-white rounded-2xl p-6 sm:p-7 shadow-sm hover:shadow-xl hover:shadow-[#087FE5]/15 border border-slate-200/90 hover:border-[#087FE5] transition-all duration-300 flex flex-col justify-between overflow-hidden cursor-default"
-            >
-              <div className="absolute top-0 right-0 w-24 h-24 bg-gradient-to-br from-[#087FE5]/10 to-transparent rounded-bl-full pointer-events-none group-hover:from-[#087FE5]/25 transition-all duration-500" />
-
-              <div>
-                <div className="flex items-center justify-between mb-4">
-                  <span className="text-[11px] font-mono font-bold text-[#087FE5] bg-sky-50/90 border border-sky-200/60 px-2.5 py-1 rounded-md shadow-xs group-hover:bg-[#087FE5] group-hover:text-white transition-colors">
-                    ENTERPRISE
-                  </span>
-                  <div className="w-2 h-2 rounded-full bg-[#087FE5]/30 group-hover:bg-[#087FE5] transition-colors" />
-                </div>
-
-                <p className="text-3xl sm:text-4xl lg:text-[42px] font-semibold text-[#087FE5] font-heading tracking-tight leading-tight group-hover:text-[#063B83] transition-colors my-2">
+              {/* Metric 2: 120+ HAPPY CLIENTS */}
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: '-40px' }}
+                transition={{ duration: 0.5, delay: 0.2 }}
+                className="group flex flex-col items-center text-center px-6 py-6 lg:py-2"
+              >
+                <p
+                  className="text-4xl sm:text-5xl font-extrabold text-[#22D3EE] font-heading tracking-tight leading-none transition-transform duration-300 group-hover:scale-105"
+                  style={{ textShadow: '0 0 22px rgba(34,211,238,0.45)' }}
+                >
                   <MetricCounter target={120} suffix="+" duration={2800} />
                 </p>
-              </div>
-
-              <div className="mt-4 pt-3.5 border-t border-slate-100 flex items-center justify-between">
-                <span className="text-xs font-semibold text-slate-600 uppercase tracking-wider">
+                <div className="w-20 h-1 rounded-full bg-gradient-to-r from-[#08B9E8] via-[#22D3EE] to-[#08B9E8] shadow-[0_0_12px_rgba(34,211,238,0.85)] my-4 transition-all duration-300 group-hover:w-24" />
+                <span className="text-xs sm:text-sm font-medium text-slate-200 uppercase tracking-wider">
                   HAPPY CLIENTS
                 </span>
-                <span className="text-[11px] font-mono text-slate-400 group-hover:text-[#087FE5] transition-colors">
-                  02
-                </span>
-              </div>
-            </motion.div>
+              </motion.div>
 
-            {/* Card 3: 50+ SAP CONSULTANTS */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-40px" }}
-              transition={{ duration: 0.5, delay: 0.3 }}
-              whileHover={{ y: -5 }}
-              className="group relative bg-white rounded-2xl p-6 sm:p-7 shadow-sm hover:shadow-xl hover:shadow-[#063B83]/10 border border-slate-200/90 hover:border-[#063B83] transition-all duration-300 flex flex-col justify-between overflow-hidden cursor-default"
-            >
-              <div className="absolute top-0 right-0 w-24 h-24 bg-gradient-to-br from-[#063B83]/10 to-transparent rounded-bl-full pointer-events-none group-hover:from-[#063B83]/20 transition-all duration-500" />
-
-              <div>
-                <div className="flex items-center justify-between mb-4">
-                  <span className="text-[11px] font-mono font-bold text-[#063B83] bg-blue-50/90 border border-blue-200/60 px-2.5 py-1 rounded-md shadow-xs group-hover:bg-[#063B83] group-hover:text-white transition-colors">
-                    CONSULTING
-                  </span>
-                  <div className="w-2 h-2 rounded-full bg-[#063B83]/30 group-hover:bg-[#063B83] transition-colors" />
-                </div>
-
-                <p className="text-3xl sm:text-4xl lg:text-[42px] font-semibold text-[#063B83] font-heading tracking-tight leading-tight group-hover:text-[#087FE5] transition-colors my-2">
+              {/* Metric 3: 50+ SAP CONSULTANTS */}
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: '-40px' }}
+                transition={{ duration: 0.5, delay: 0.3 }}
+                className="group flex flex-col items-center text-center px-6 py-6 lg:py-2"
+              >
+                <p
+                  className="text-4xl sm:text-5xl font-extrabold text-[#22D3EE] font-heading tracking-tight leading-none transition-transform duration-300 group-hover:scale-105"
+                  style={{ textShadow: '0 0 22px rgba(34,211,238,0.45)' }}
+                >
                   <MetricCounter target={50} suffix="+" duration={2600} />
                 </p>
-              </div>
-
-              <div className="mt-4 pt-3.5 border-t border-slate-100 flex items-center justify-between">
-                <span className="text-xs font-semibold text-slate-600 uppercase tracking-wider">
+                <div className="w-20 h-1 rounded-full bg-gradient-to-r from-[#08B9E8] via-[#22D3EE] to-[#08B9E8] shadow-[0_0_12px_rgba(34,211,238,0.85)] my-4 transition-all duration-300 group-hover:w-24" />
+                <span className="text-xs sm:text-sm font-medium text-slate-200 uppercase tracking-wider">
                   SAP CONSULTANTS
                 </span>
-                <span className="text-[11px] font-mono text-slate-400 group-hover:text-[#063B83] transition-colors">
-                  03
-                </span>
-              </div>
-            </motion.div>
+              </motion.div>
 
-            {/* Card 4: 3,500+ TRAINED PROFESSIONALS */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-40px" }}
-              transition={{ duration: 0.5, delay: 0.4 }}
-              whileHover={{ y: -5 }}
-              className="group relative bg-white rounded-2xl p-6 sm:p-7 shadow-sm hover:shadow-xl hover:shadow-[#087FE5]/15 border border-slate-200/90 hover:border-[#087FE5] transition-all duration-300 flex flex-col justify-between overflow-hidden cursor-default"
-            >
-              <div className="absolute top-0 right-0 w-24 h-24 bg-gradient-to-br from-[#087FE5]/10 to-transparent rounded-bl-full pointer-events-none group-hover:from-[#087FE5]/25 transition-all duration-500" />
-
-              <div>
-                <div className="flex items-center justify-between mb-4">
-                  <span className="text-[11px] font-mono font-bold text-[#087FE5] bg-sky-50/90 border border-sky-200/60 px-2.5 py-1 rounded-md shadow-xs group-hover:bg-[#087FE5] group-hover:text-white transition-colors">
-                    WORKFORCE
-                  </span>
-                  <div className="w-2 h-2 rounded-full bg-[#087FE5]/30 group-hover:bg-[#087FE5] transition-colors" />
-                </div>
-
-                <p className="text-3xl sm:text-4xl lg:text-[42px] font-semibold text-[#087FE5] font-heading tracking-tight leading-tight group-hover:text-[#063B83] transition-colors my-2">
+              {/* Metric 4: 10k+ TRAINED PROFESSIONALS */}
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: '-40px' }}
+                transition={{ duration: 0.5, delay: 0.4 }}
+                className="group flex flex-col items-center text-center px-6 py-6 lg:py-2"
+              >
+                <p
+                  className="text-4xl sm:text-5xl font-extrabold text-[#22D3EE] font-heading tracking-tight leading-none transition-transform duration-300 group-hover:scale-105"
+                  style={{ textShadow: '0 0 22px rgba(34,211,238,0.45)' }}
+                >
                   <MetricCounter target={10} suffix="k+" duration={3000} />
                 </p>
-              </div>
-
-              <div className="mt-4 pt-3.5 border-t border-slate-100 flex items-center justify-between">
-                <span className="text-xs font-semibold text-slate-600 uppercase tracking-wider">
+                <div className="w-20 h-1 rounded-full bg-gradient-to-r from-[#08B9E8] via-[#22D3EE] to-[#08B9E8] shadow-[0_0_12px_rgba(34,211,238,0.85)] my-4 transition-all duration-300 group-hover:w-24" />
+                <span className="text-xs sm:text-sm font-medium text-slate-200 uppercase tracking-wider">
                   TRAINED PROFESSIONALS
                 </span>
-                <span className="text-[11px] font-mono text-slate-400 group-hover:text-[#087FE5] transition-colors">
-                  04
-                </span>
-              </div>
-            </motion.div>
-
+              </motion.div>
+            </div>
           </div>
         </div>
       </section>
